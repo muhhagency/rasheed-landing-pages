@@ -89,18 +89,10 @@ export function Rewards() {
             <p className="green-score__body">{greenScore.body}</p>
           </div>
 
-          {/* Offers Hub — quieter; sample Saudi merchants as texture. */}
+          {/* Offers Hub — quieter. */}
           <div className="offers-hub">
             <h3 className="offers-hub__name">{offersHub.name}</h3>
             <p className="offers-hub__body">{offersHub.body}</p>
-            <div className="offers-hub__samples">
-              {offersHub.sampleOffers.map((merchant) => (
-                <div key={merchant} className="offer-chip">
-                  <span className="offer-chip__merchant">{merchant}</span>
-                  <span>Partner deal</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </Container>
