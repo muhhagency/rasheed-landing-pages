@@ -259,3 +259,13 @@
   .b-hero__art { animation: none; }
   .b-card, .b-faq__sign::before, .b-faq__sign::after { transition: none; }
 }
+
+/* ---------- Header: centre the menu on the bar, not in the leftover gap ----------
+   Logo and actions take equal flexible widths, so the nav sits on the
+   bar's true centre whatever is on either side (the hub has no button). */
+@media (min-width: 900px) {
+  .site-header .site-header__logo,
+  .site-header .site-header__actions { flex: 1 1 0; min-inline-size: 0; }
+  .site-header .site-header__actions { justify-content: flex-end; margin-inline-start: 0; }
+  .site-header .site-header__nav { flex: none; margin-inline: 0; }
+}
