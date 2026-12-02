@@ -37,4 +37,4 @@ Built from Figma "v2.1 · Landing · direction B" in Design Space.
 - New code: `components/site/b/` (Kit, Icon, Tagline, twoTone) and `app/styles/site-b.css`. The four page components were rewritten on top of them. The v2 classes in `site-v2.css` are kept for the header and footer.
 - Art: `public/v21/` holds WebP exports from Figma (hero objects with transparency, card tops, portal previews). Device screens show real app designs with sample store names (Noor Market, Noor Electronics). Photos are AI generated with no people, logos or text; TapCeipt photos are the existing real ones.
 - NEW copy (needs approval): "Choose your Rasheed", "Three ways in.", the three paperless points on `/for-retailers` (taken from approved sentences).
-- No real brand names render on any page. `content/consumer.tsx` still lists sampleOffers (Panda, Jarir, Barn's Café) but nothing renders them.
+- No real brand names render on any page, and the unused sampleOffers list (real merchant names) was removed from `content/consumer.tsx`.

@@ -86,9 +86,6 @@ export const REWARDS = {
   offersHub: {
     name: "Offers Hub",
     body: "Curated deals from partners, redeemable inside the app. Earn points as you spend, redeem them for gifts you actually want.",
-    // Saudi merchants as texture. Fulfillment partners are backend-only and
-    // must never be named in copy (see CLAUDE.md hard content rules).
-    sampleOffers: ["Panda", "Jarir", "Barn's Café"],
   },
 };
 
