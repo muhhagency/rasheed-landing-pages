@@ -104,7 +104,7 @@ export function SiteHeader({ variant }: SiteHeaderProps) {
         .elementsFromPoint(window.innerWidth / 2, y)
         .find(
           (el) =>
-            el.closest(".ui-section--dark, .persona-band--dark") &&
+            el.closest(".ui-section--dark, .persona-band--dark, .b-stage") &&
             !el.closest(".site-header")
         );
       setOverDark(!!under);
