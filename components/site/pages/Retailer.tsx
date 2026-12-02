@@ -1,9 +1,7 @@
-import { Browser } from "@/components/site/Frames";
-import { PocketEdge } from "@/components/site/PocketEdge";
-import { Intro } from "@/components/site/Intro";
-import { ClosingPocket, FaqList, Steps, TrustLine } from "@/components/site/Blocks";
+import { ART, Badge, Card, Closing, Faq, Grid, Num, Orbit, Panel, Pic, SecHead, Sheet, Stage, TrustPocket } from "@/components/site/b/Kit";
+import { Tagline } from "@/components/site/b/Tagline";
+import { twoTone } from "@/components/site/b/twoTone";
 import { Button } from "@/components/ui/Button";
-import { TapCeipt } from "@/components/ui/TapCeipt";
 import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 import { IMAGES } from "@/components/ui/assetManifest";
 import { CONTACT_CTA_LABEL, CONTACT_EMAIL_HREF, PHONE_HREF, PHONE_LABEL } from "@/components/layout/contact";
@@ -17,70 +15,105 @@ const contact = (
   </>
 );
 
+const PILLAR_ICON = ["store", "tap", "users", "megaphone"] as const;
+
 export function Retailer() {
   return (
     <>
-      <section className="hero hero--split hero--photo">
-        <div className="wrap hero__grid">
-          <div className="hero__copy">
-            <h1>{HERO.headline}</h1>
-            <p>{HERO.sub}</p>
-            <div className="hero__actions">{contact}</div>
-          </div>
-          <div className="hero__photo">
-            <ResponsiveImage asset={IMAGES.retailerHero} alt="A customer taps a TapCeipt at a shop counter" priority sizes="(max-width: 900px) 100vw, 50vw" />
-          </div>
-        </div>
-        <PocketEdge className="pocket-edge--hero" />
-      </section>
-
-      <section className="section section--pocket section--showpiece" id="why-tapceipt">
-        <div className="wrap split">
+      <Stage>
+        <div className="b-hero">
           <div>
-            <p className="wordmark"><TapCeipt /></p>
-            <Intro kicker={MEET.kicker} headline={MEET.headline} body={MEET.body} />
+            <h1>{twoTone(HERO.headline, "into a customer moment.")}</h1>
+            <p className="b-hero__sub">{HERO.sub}</p>
+            <div className="b-actions">{contact}</div>
           </div>
-          <ResponsiveImage asset={IMAGES.tapceiptDark} alt="The TapCeipt stand" sizes="(max-width: 900px) 100vw, 45vw" className="rounded" />
+          <Pic
+            art={ART.retailerHero}
+            priority
+            className="b-hero__art"
+            alt="A customer taps their phone on a TapCeipt at a shop counter, and a Noor Market receipt prints into Rasheed"
+          />
         </div>
-      </section>
+      </Stage>
 
-      <section className="section" id="portal">
-        <div className="wrap">
-          <Intro kicker={PORTAL.kicker} headline={PORTAL.headline} body={PORTAL.body} />
-          <Browser name="retailer-portal" label="Portal design preview, sample data" alt="Retailer portal overview with receipts, sales, branches and alerts" />
-          <dl className="pillars">
-            {PORTAL.pillars.map((p, i) => (
-              <div key={i}>
-                <dt>{p.name}</dt>
-                <dd>{p.body}</dd>
+      <Sheet>
+        <div className="b-wrap">
+          <section className="b-section" id="why-tapceipt">
+            <SecHead kicker={MEET.kicker} title={MEET.headline} body={MEET.body} />
+            <figure className="b-panel">
+              <ResponsiveImage asset={IMAGES.tapceiptMacro} alt="A phone held close to a TapCeipt reading Tap for receipt" sizes="(min-width: 900px) 1280px, 100vw" />
+            </figure>
+          </section>
+
+          <section className="b-section" id="portal">
+            <SecHead kicker={PORTAL.kicker} title={PORTAL.headline} body={PORTAL.body} />
+            <div className="b-stack">
+              <Panel art={ART.retailPortal} label="Portal design preview, sample data" alt="Retailer portal overview with receipts, sales on TapCeipt, branches and alerts" />
+              <Grid cols={4}>
+                {PORTAL.pillars.map((p, i) => (
+                  <Card key={i} short visual={<Orbit name={PILLAR_ICON[i]} />} title={p.name} body={p.body} />
+                ))}
+              </Grid>
+            </div>
+          </section>
+
+          <section className="b-section" id="loyalty" aria-label={LOYALTY.kicker}>
+            <Tagline lines={["The receipt is only", "the beginning."]} />
+            <div style={{ marginBlockStart: "clamp(40px, 5vw, 72px)" }}>
+              <Card art={ART.loyalty} artAlt="A sample offer found on a receipt: SAR 20 off at any Noor Market branch" icon="megaphone" title={LOYALTY.kicker} body={LOYALTY.body} />
+            </div>
+          </section>
+
+          <section className="b-section" id="vision-2030">
+            <SecHead kicker={VISION.kicker} title={VISION.headline} body={VISION.body} />
+            <div className="b-paper">
+              <div className="b-paper__photo">
+                <ResponsiveImage asset={IMAGES.tapceiptDark} alt="The TapCeipt stand: Tap for receipt" sizes="(min-width: 900px) 520px, 100vw" />
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+              <ul>
+                <li>
+                  <Badge name="tap" ring={false} />
+                  <div>
+                    <h3>One tap at the register</h3>
+                    <p>The customer holds their phone close and the receipt drops straight into Rasheed.</p>
+                  </div>
+                </li>
+                <li>
+                  <Badge name="receipt" ring={false} />
+                  <div>
+                    <h3>No paper, no email</h3>
+                    <p>No wasted print rolls.</p>
+                  </div>
+                </li>
+                <li>
+                  <Badge name="plant" ring={false} />
+                  <div>
+                    <h3>Built for a paperless Saudi Arabia</h3>
+                    <p>Aligned with Vision 2030 and the Saudi Green Initiative.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-      <section className="section section--mint" id="loyalty">
-        <div className="wrap split">
-          <Intro kicker={LOYALTY.kicker} headline={LOYALTY.headline} body={LOYALTY.body} />
-          <div className="ticket" aria-hidden="true">
-            <span className="ticket__where">Any Noor Market branch</span>
-            <span className="ticket__value">SAR 20 off</span>
-            <span className="ticket__exp">Found on a receipt. Expires 30 Nov</span>
-          </div>
-        </div>
-      </section>
+          <section className="b-section">
+            <SecHead kicker={HOW.kicker} title={HOW.headline} />
+            <Grid>
+              {HOW.steps.map((s, i) => (
+                <Card key={i} short visual={<Num n={i + 1} />} title={s.title} body={s.body} />
+              ))}
+            </Grid>
+          </section>
 
-      <section className="section" id="vision-2030">
-        <div className="wrap split split--reverse">
-          <ResponsiveImage asset={IMAGES.retailerPortal} alt="A bright supermarket with digital receipts at every till" sizes="(max-width: 900px) 100vw, 50vw" className="rounded" />
-          <Intro kicker={VISION.kicker} headline={VISION.headline} body={VISION.body} />
-        </div>
-      </section>
+          <section className="b-section" id="faq">
+            <SecHead kicker="FAQ" title="Questions people ask" />
+            <Faq items={FAQ_RETAILER} />
+          </section>
 
-      <Steps kicker={HOW.kicker} headline={HOW.headline} steps={HOW.steps} />
-      <TrustLine />
-      <FaqList items={FAQ_RETAILER} />
-      <ClosingPocket headline={FINAL_CTA.headline} body={FINAL_CTA.body}>{contact}</ClosingPocket>
+          <TrustPocket />
+          <Closing title={FINAL_CTA.headline} body={FINAL_CTA.body}>{contact}</Closing>
+        </div>
+      </Sheet>
     </>
   );
 }

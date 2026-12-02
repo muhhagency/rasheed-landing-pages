@@ -1,11 +1,7 @@
-import { Browser, Panel, Phone } from "@/components/site/Frames";
-import { PocketEdge } from "@/components/site/PocketEdge";
-import { PocketTile } from "@/components/site/PocketTile";
-import { Intro } from "@/components/site/Intro";
-import { ClosingPocket, FaqList, Steps, TrustLine } from "@/components/site/Blocks";
+import { ART, Card, Closing, Faq, Grid, Num, Orbit, Panel, Pic, SecHead, Sheet, Stage, TrustPocket } from "@/components/site/b/Kit";
+import { Tagline } from "@/components/site/b/Tagline";
+import { twoTone } from "@/components/site/b/twoTone";
 import { Button } from "@/components/ui/Button";
-import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
-import { IMAGES } from "@/components/ui/assetManifest";
 import { CONTACT_CTA_LABEL, CONTACT_EMAIL_HREF, PHONE_HREF, PHONE_LABEL } from "@/components/layout/contact";
 import { CAPTURE, CONTROL, FINAL_CTA, HERO, HOW, POCKET, REPORTS } from "@/content/corporate";
 import { FAQ_CORPORATE } from "@/content/site/faq";
@@ -17,84 +13,82 @@ const contact = (
   </>
 );
 
+const PILLAR_ICON = ["users", "chart", "user", "eye"] as const;
+const MODE_ICON = { Photo: "camera", Voice: "mic", File: "file" } as const;
+
 export function Corporate() {
   return (
     <>
-      <section className="hero hero--split hero--sand hero--photo">
-        <div className="wrap hero__grid">
-          <div className="hero__copy">
-            <h1>{HERO.headline}</h1>
-            <p>{HERO.sub}</p>
-            <div className="hero__actions">{contact}</div>
-          </div>
-          <div className="hero__photo">
-            <ResponsiveImage asset={IMAGES.corporateHero} alt="A team working together in a bright modern office" priority sizes="(max-width: 900px) 100vw, 50vw" />
-          </div>
-        </div>
-        <PocketEdge className="pocket-edge--hero" />
-      </section>
-
-      <section className="section section--pocket" id="business-pocket">
-        <div className="wrap split">
+      <Stage>
+        <div className="b-hero">
           <div>
-            <Intro kicker={POCKET.kicker} headline={POCKET.headline} body={POCKET.body} />
-            <ul className="members" aria-label="Teams in one pocket">
-              {POCKET.members.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
+            <h1>{twoTone(HERO.headline, "built for teams.")}</h1>
+            <p className="b-hero__sub">{HERO.sub}</p>
+            <div className="b-actions">{contact}</div>
           </div>
-          <div className="split__tile">
-            <PocketTile type="business" name="Marketing" spent="62,400" left="17,600 left" cycle="Monthly" />
-          </div>
+          <Pic
+            art={ART.corporateHero}
+            priority
+            className="b-hero__art"
+            alt="The corporate portal on a laptop, an expense approval on a phone, the Marketing business pocket and an approved work receipt"
+          />
         </div>
-      </section>
+      </Stage>
 
-      <section className="section" id="team">
-        <div className="wrap">
-          <Intro kicker={CONTROL.kicker} headline={CONTROL.headline} />
-          <Browser name="corporate-portal" label="Portal design preview, sample data" alt="Corporate portal overview with spend, approvals and departments" />
-          <dl className="pillars">
-            {CONTROL.pillars.map((p) => (
-              <div key={p.name}>
-                <dt>{p.name}</dt>
-                <dd>{p.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Sheet>
+        <div className="b-wrap">
+          <section className="b-section" id="business-pocket">
+            <SecHead kicker={POCKET.kicker} title={POCKET.headline} body={POCKET.body} />
+            <Panel art={ART.teamPocket} icon="users" alt="The Marketing business pocket, 62,400 spent and 17,600 left, shared by 24 people across 4 slices" />
+          </section>
 
-      <section className="section section--sand">
-        <div className="wrap split split--reverse">
-          <div className="split__media split__media--panel">
-            <Phone name="approval-status" alt="A work expense waiting for manager review in Rasheed" />
-          </div>
-          <div>
-            <Intro kicker={CAPTURE.kicker} headline={CAPTURE.headline} body={CAPTURE.body} />
-            <dl className="pair">
+          <section className="b-section" id="team">
+            <SecHead kicker={CONTROL.kicker} title={CONTROL.headline} />
+            <div className="b-stack">
+              <Panel art={ART.corpPortal} label="Portal design preview, sample data" alt="Corporate portal overview with spend, budget left, approvals and departments" />
+              <Grid cols={4}>
+                {CONTROL.pillars.map((p, i) => (
+                  <Card key={p.name} short visual={<Orbit name={PILLAR_ICON[i]} />} title={p.name} body={p.body} />
+                ))}
+              </Grid>
+            </div>
+          </section>
+
+          <section className="b-section" id="capture">
+            <SecHead kicker={CAPTURE.kicker} title={CAPTURE.headline} body={CAPTURE.body} />
+            <Grid>
               {CAPTURE.modes.map((m) => (
-                <div key={m.name}>
-                  <dt>{m.name}</dt>
-                  <dd>{m.body}</dd>
-                </div>
+                <Card key={m.name} visual={<Orbit name={MODE_ICON[m.name as keyof typeof MODE_ICON]} />} title={m.name} body={m.body} />
               ))}
-            </dl>
-          </div>
-        </div>
-      </section>
+            </Grid>
+          </section>
 
-      <section className="section" id="reports">
-        <div className="wrap split">
-          <Intro kicker={REPORTS.kicker} headline={REPORTS.headline} body={REPORTS.body} />
-          <Panel name="corporate-review" label="Portal design preview, sample data" alt="Reviewing one expense with its receipt, VAT and approval steps" />
-        </div>
-      </section>
+          <section className="b-section" id="reports" aria-label={REPORTS.kicker}>
+            <Tagline lines={["Clean records.", "Every riyal traced."]} />
+            <p className="b-lead" style={{ textAlign: "center" }}>{REPORTS.body}</p>
+            <div style={{ marginBlockStart: "clamp(40px, 5vw, 72px)" }}>
+              <Panel art={ART.reports} icon="report" alt="Reports by department, by slice and by employee, with a work receipt showing amount, VAT, cost centre and approval" />
+            </div>
+          </section>
 
-      <Steps kicker={HOW.kicker} headline={HOW.headline} steps={HOW.steps} />
-      <TrustLine />
-      <FaqList items={FAQ_CORPORATE} />
-      <ClosingPocket headline={FINAL_CTA.headline} body={FINAL_CTA.body}>{contact}</ClosingPocket>
+          <section className="b-section">
+            <SecHead kicker={HOW.kicker} title={HOW.headline} />
+            <Grid>
+              {HOW.steps.map((s, i) => (
+                <Card key={i} short visual={<Num n={i + 1} />} title={s.title} body={s.body} />
+              ))}
+            </Grid>
+          </section>
+
+          <section className="b-section" id="faq">
+            <SecHead kicker="FAQ" title="Questions people ask" />
+            <Faq items={FAQ_CORPORATE} />
+          </section>
+
+          <TrustPocket />
+          <Closing title={FINAL_CTA.headline} body={FINAL_CTA.body}>{contact}</Closing>
+        </div>
+      </Sheet>
     </>
   );
 }
