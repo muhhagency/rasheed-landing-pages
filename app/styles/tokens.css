@@ -462,51 +462,102 @@ a:hover, .link:hover { color: var(--text-action-hover); }
 
 
 /* ============================================================
-   REDESIGN 2026 — STAGE EXTENSIONS (dark marketing surfaces)
-   ------------------------------------------------------------
-   The 2026 redesign runs on dark "stage" surfaces built from the
-   Royal Purple ramp, with Mint Green as the action/reward colour.
-   Values are derived from existing brand primitives (no new hex).
-
-   MARKETING-ONLY. Not yet in the Figma design system — push back
-   to Figma before treating as canonical.
+   V2 ADDITIONS — mirrors "Rasheed - Design System" (file
+   u2QVrJusUpAHpuls7TFhsy), collections brand / alias / mapped /
+   shape / layout. Additive: nothing above this line changed.
    ============================================================ */
 :root {
-  /* Stage surfaces (darkest → lightest) */
-  --stage-footer: color-mix(in srgb, var(--brand-royalpurple-800) 70%, var(--brand-black));
-  --stage-deep: var(--brand-royalpurple-800);
-  --stage-raised: color-mix(in srgb, var(--brand-royalpurple-700) 55%, var(--brand-royalpurple-800));
-  --stage-card: color-mix(in srgb, var(--brand-royalpurple-700) 70%, var(--brand-royalpurple-600));
-  --stage-panel: color-mix(in srgb, var(--brand-royalpurple-500) 45%, transparent);
-  --stage-brand: var(--brand-royalpurple-500);
+  /* Brand */
+  --brand-grey-50: #f8f7fa;
+  --brand-royalpurple-50: #f6f4fa;
 
-  /* White and mint at fixed opacities, for text and hairlines on stage */
-  --stage-ink: var(--brand-white);
-  --stage-ink-84: color-mix(in srgb, var(--brand-white) 84%, transparent);
-  --stage-ink-72: color-mix(in srgb, var(--brand-white) 72%, transparent);
-  --stage-ink-60: color-mix(in srgb, var(--brand-white) 60%, transparent);
-  --stage-line: color-mix(in srgb, var(--brand-white) 12%, transparent);
-  --stage-line-strong: color-mix(in srgb, var(--brand-white) 50%, transparent);
-  --stage-fill: color-mix(in srgb, var(--brand-white) 5%, transparent);
-  --stage-accent: var(--brand-mintgreen-500);
-  --stage-accent-soft: color-mix(in srgb, var(--brand-mintgreen-500) 10%, transparent);
-  --stage-accent-line: color-mix(in srgb, var(--brand-mintgreen-500) 35%, transparent);
-  --stage-shadow: color-mix(in srgb, var(--brand-black) 45%, transparent);
+  /* Alias */
+  --neutral-50: var(--brand-grey-50);
+  --primary-50: var(--brand-royalpurple-50);
 
-  /* Marketing type (adds to the display sizes above) */
-  --font-size-display-sm: 56px;
-  --line-height-display-sm: 60px;
-  --letter-spacing-display-sm: -0.03em;
-  --font-size-display-mobile: 40px;
-  --line-height-display-mobile: 44px;
-  --font-size-section-mobile: 34px;
-  --line-height-section-mobile: 38px;
+  /* Mapped: text */
+  --text-secondary: var(--neutral-default);
+  --text-points: var(--secondary-800);
+  --text-on-stage: var(--neutral-white);
+  --text-on-stage-subtle: var(--brand-softlavender-300);
+  --text-points-on-stage: var(--secondary-default);
 
-  /* Marketing radii and widths */
-  --radius-card: 22px;
-  --radius-panel: 28px;
-  --radius-pill: 999px;
+  /* Mapped: surface */
+  --surface-canvas: var(--neutral-50);
+  --surface-brand-subtle: var(--primary-50);
+  --surface-selected: var(--primary-100);
+  --surface-points: var(--secondary-200);
+  --surface-stage: var(--primary-700);
+  --surface-stage-raised: var(--primary-600);
+  --surface-pocket: var(--primary-default);
+
+  /* Mapped: border */
+  --border-subtle: var(--neutral-100);
+  --border-on-stage: var(--primary-400);
+  --border-points: var(--secondary-default);
+
+  /* Shape */
   --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-card-lg: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+
+  /* Layout: fluid versions of layout/section and layout/fontSize */
+  --section-y: clamp(64px, 9vw, 128px);
+  --section-gap: clamp(32px, 5vw, 64px);
+  --font-size-display: clamp(44px, 6.1vw, 88px);
+  --line-height-display: 1.04;
+  --font-size-title: clamp(32px, 4vw, 56px);
+  --line-height-title: 1.08;
+
+  /* Elevation */
+  --elevation-card: 0 1px 2px rgb(24 10 58 / 0.04), 0 4px 12px rgb(24 10 58 / 0.04);
+  --elevation-lg: 0 12px 32px rgb(24 10 58 / 0.1), 0 2px 6px rgb(24 10 58 / 0.05);
+  --elevation-xl: 0 32px 80px rgb(24 10 58 / 0.18), 0 8px 20px rgb(24 10 58 / 0.08);
+}
+
+
+/* ============================================================
+   STAGE TOKENS (dark marketing surfaces)
+   ------------------------------------------------------------
+   The site runs on Design System v2 stage surfaces: Royal Purple
+   700 / 600 / 500, lavender secondary text on stage, Mint as the
+   points and action colour. Every value below points at a v2
+   role or alias; the --stage-* names stay so page CSS is unchanged.
+   ============================================================ */
+:root {
+  /* Stage surfaces (darkest to lightest) */
+  --stage-footer: var(--primary-800);
+  --stage-deep: var(--surface-stage);
+  --stage-raised: var(--surface-stage-raised);
+  --stage-card: color-mix(in srgb, var(--surface-pocket) 55%, var(--surface-stage-raised));
+  --stage-panel: color-mix(in srgb, var(--border-on-stage) 30%, transparent);
+  --stage-brand: var(--surface-pocket);
+
+  /* Ink and hairlines on stage */
+  --stage-ink: var(--text-on-stage);
+  --stage-ink-84: color-mix(in srgb, var(--text-on-stage) 88%, var(--text-on-stage-subtle));
+  --stage-ink-72: var(--text-on-stage-subtle);
+  --stage-ink-60: color-mix(in srgb, var(--text-on-stage-subtle) 85%, transparent);
+  --stage-line: color-mix(in srgb, var(--border-on-stage) 70%, transparent);
+  --stage-line-strong: var(--primary-300);
+  --stage-fill: color-mix(in srgb, var(--text-on-stage) 5%, transparent);
+  --stage-accent: var(--text-points-on-stage);
+  --stage-accent-soft: color-mix(in srgb, var(--text-points-on-stage) 10%, transparent);
+  --stage-accent-line: color-mix(in srgb, var(--text-points-on-stage) 35%, transparent);
+  --stage-shadow: color-mix(in srgb, var(--primary-800) 55%, transparent);
+
+  /* Type on the v2 fluid scale */
+  --font-size-display-sm: var(--font-size-title);
+  --line-height-display-sm: var(--line-height-title);
+  --letter-spacing-display-sm: -0.03em;
+  --font-size-display-mobile: 44px;
+  --line-height-display-mobile: 1.04;
+  --font-size-section-mobile: 32px;
+  --line-height-section-mobile: 1.08;
+
+  /* Widths */
   --content-max: 1280px;
   --gutter-desktop: 80px;
   --gutter-mobile: 20px;

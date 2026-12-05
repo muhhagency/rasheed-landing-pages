@@ -9,7 +9,7 @@ export const SHOPPERS_TITLE = "Rasheed for shoppers";
 
 // Plain-text version of the hero lead, for metadata.
 export const SHOPPERS_DESCRIPTION =
-  "Tap your phone on TapCeipt when you pay. Your receipt goes straight to Rasheed. Flip it to win a reward, use your points for gifts, and see where your money goes.";
+  "Rasheed is not just a digital receipts wallet, it's your friendly budgeting and expenses tracker that enables you to log every expense in an easy way and see exactly where your money goes.";
 
 export type ShCta = { label: string; href: string; variant: "primary" | "ghost"; icon: IconName };
 
@@ -21,24 +21,16 @@ const END_CTAS: ShCta[] = [GET_APP, { label: "See how it works", href: "#capture
 
 export const SH_HERO = {
   badge: { icon: "user" as IconName, label: "For shoppers" },
-  headline: {
-    label: "Every receipt, in one place.",
-    lead: "Every receipt,",
-    lines: [
-      { text: "in one place.", icon: "receipt" },
-      { text: "a reward inside.", icon: "gift" },
-      { text: "organized for you.", icon: "pieSplit" },
-      { text: "never lost again.", icon: "shieldCheck" },
-    ] as { text: string; icon: IconName }[],
-  },
-  lead: <>Tap your phone on <TapCeipt /> when you pay. Your receipt goes straight to Rasheed. Flip it to win a reward, use your points for gifts, and see where your money goes.</>,
+  // Owner review (Dec 2026): headline and lead from the client's review document.
+  headline: "Keep all your expenses in a private diary that stays on your phone.",
+  lead: "Rasheed is not just a digital receipts wallet, it's your friendly budgeting and expenses tracker that enables you to log every expense in an easy way and see exactly where your money goes.",
   ctas: HERO_CTAS,
   note: <>Free on <a href={CONTACT.iosHref} target="_blank" rel="noopener noreferrer">iPhone</a> and <a href={CONTACT.androidHref} target="_blank" rel="noopener noreferrer">Android</a>. Start without an account.</>,
   art: {
-    gifts: "/v2/ph-scr-gifts.webp",
-    home: "/v2/ph-scr-home.webp",
+    details: "/v2/ph-scr-details.webp",
+    stats: "/v2/ph-scr-stats.webp",
     label:
-      "The Rasheed app: a home screen with Pockets and recent expenses, the gifts screen, and a receipt being flipped to reveal +10 Green Points",
+      "The Rasheed app: the Statistics screen with total expenses, budget and a monthly comparison, a receipt's details with its items and tax invoice, and a receipt being flipped to reveal +10 Green Points",
   },
   earned: { kicker: "You earned", value: "+10 Green Points" },
   saved: { title: "Expense saved", sub: "Corner Café · Coffee" },
@@ -49,16 +41,16 @@ export const SH_CAPTURE = {
   badge: { icon: "camera" as IconName, label: "Capture" },
   title: "Add any expense, any way you like.",
   feature: {
-    tag: "Fastest",
-    title: <>Tap on <TapCeipt /></>,
-    body: <>At any store with <TapCeipt />, hold your phone near the stand. The full receipt appears in the app.</>,
+    tag: "No internet",
+    title: "Tap it",
+    body: <>Powered by <TapCeipt /> technology, your receipts are healthy, digital, and accessible with a single tap.</>,
     image: { src: "/v2/tap-card3.webp", width: 1600, height: 1073, alt: "A phone tapping the TapCeipt device on a cafe counter" },
   },
   ways: [
-    { icon: "pencil", title: "Write", body: "Type it in. It takes a few seconds." },
-    { icon: "mic", title: "Say", body: "Say it out loud. Rasheed saves it." },
-    { icon: "camera", title: "Capture", body: "Take a photo of a paper receipt. Rasheed reads it." },
-    { icon: "upload", title: "Upload", body: "Add a PDF, image or bill. Rasheed organizes it." },
+    { icon: "pencil", title: "Write it", body: "Type it in. It takes a few seconds." },
+    { icon: "mic", title: "Say it", body: "Say it out loud. Rasheed saves it." },
+    { icon: "camera", title: "Capture it", body: "Take a photo of a paper receipt. Rasheed reads it." },
+    { icon: "upload", title: "Upload it", body: "Add a PDF, image or bill. Rasheed organizes it." },
   ] as { icon: IconName; title: string; body: string }[],
 };
 
@@ -128,7 +120,7 @@ export const SH_SHARED = {
   id: "shared-pocket",
   badge: { icon: "users" as IconName, label: "Shared Pocket" },
   title: "Share your expenses with your family.",
-  lead: "Make a Shared Pocket for your family. Everyone adds what they spend, and you all see one budget. Add your kids too, so they learn good spending habits.",
+  lead: "Make a Shared Pocket for your family. Everyone adds what they spend, and you all see one budget. Add your kids too, so they learn good spending habits. Planning a trip with friends? Open a Fallah. Everyone adds what they pay, Rasheed shows who owes whom, and you settle up and close it.",
   checks: [
     "Invite your family to one Shared Pocket",
     "Every expense shows up in one place, for everyone",
@@ -140,6 +132,34 @@ export const SH_SHARED = {
     alt: "A Shared Pocket called Family in the Rasheed app: a monthly budget of 5,000 with 2,480 spent, and its 4 members: you as owner, your partner as admin, and two kids, each with what they spent",
   },
   chip: { title: "2,480 of 5,000", sub: "Spent together this month" },
+  // Real app screen (Fallah settlement), neutral copy from Figma.
+  settle: {
+    src: "/v2/ph-scr-settle.webp",
+    alt: "Settling a Fallah called Family Trip in Rasheed: 1,240 spent, two members are owed money back and two owe the group, with a Confirm Settle up button",
+  },
+};
+
+// Owner review (Dec 2026): two new sections. Copy approved by the owner.
+export const SH_POCKETS = {
+  id: "pockets",
+  badge: { icon: "wallet" as IconName, label: "Pockets" },
+  title: "A Pocket for every purpose.",
+  lead: "Keep your expenses apart. Make a Pocket for the home, one for the car and one just for you, each with its own budget.",
+  phone: {
+    src: "/v2/ph-scr-pockets.webp",
+    alt: "The Pockets screen in Rasheed: three Pockets called Essentials, Family and Car, each with what was spent, what is left and its monthly cycle",
+  },
+};
+
+export const SH_BUDGET = {
+  id: "budgeting",
+  badge: { icon: "sliders" as IconName, label: "Budgets" },
+  title: "Plan your month before you spend it.",
+  lead: "Set a budget for each Pocket and split it into Slices for groceries, bills or fuel. Choose its cycle, and always see how much is left.",
+  phone: {
+    src: "/v2/ph-scr-budget.webp",
+    alt: "Setting a Pocket budget in Rasheed: a limit of 5,000, a cycle of weekly, monthly or yearly, and Slices with 1,500 of the 5,000 already sliced",
+  },
 };
 
 export const SH_STATS = {

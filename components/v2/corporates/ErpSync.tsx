@@ -27,7 +27,7 @@ export function ErpSync({ content }: { content: typeof ErpContent }) {
                     <span className="co-erp__rtitle">{r.title}</span>
                     <span className="co-erp__rmeta">{r.meta}</span>
                   </span>
-                  <span className="co-erp__ok"><Icon name="check" strokeWidth={2.4} />{d.status}</span>
+                  <span className="co-erp__ok"><Icon name="check" />{d.status}</span>
                 </div>
               ))}
             </div>

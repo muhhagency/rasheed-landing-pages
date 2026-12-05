@@ -1,20 +1,20 @@
 import type { SH_HERO } from "@/content/v2/shoppers";
 import { Badge } from "@/components/v2/ui/Badge";
 import { Button } from "@/components/v2/ui/Button";
-import { FlipHeadline } from "@/components/v2/ui/FlipHeadline";
 import { Icon } from "@/components/v2/ui/Icon";
 import { PhoneFrame } from "./PhoneFrame";
 import { CelebrationScene, type CelebrationLocale } from "./CelebrationScene";
 
-// Hero: rotating headline on the left, a 640x760 phone composition on the
-// right (scaled as one piece to fit narrower screens).
+// Hero: headline on the left, a 640x760 phone composition on the right
+// (scaled as one piece to fit narrower screens): Statistics, a receipt's
+// details, and a receipt front that flips to its reward.
 export function ShHero({ content: c, locale = "en" }: { content: typeof SH_HERO; locale?: CelebrationLocale }) {
   return (
-    <section className="sh-hero" aria-label={c.headline.label}>
+    <section className="sh-hero" aria-labelledby="sh-hero-title">
       <div className="v2-container sh-hero__inner">
         <div className="sh-hero__text">
           <Badge icon={c.badge.icon}>{c.badge.label}</Badge>
-          <FlipHeadline className="sh-hero__title" lead={c.headline.lead} lines={c.headline.lines} label={c.headline.label} />
+          <h1 id="sh-hero-title" className="v2-h1 sh-hero__title">{c.headline}</h1>
           <p className="sh-hero__lead">{c.lead}</p>
           <div className="v2-btn-row v2-btn-row--stack sh-hero__ctas">
             {c.ctas.map((b) => (
@@ -27,9 +27,9 @@ export function ShHero({ content: c, locale = "en" }: { content: typeof SH_HERO;
       <div className="sh-art sh-hero__art" role="img" aria-label={c.art.label}>
         <div className="sh-art__stage">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sh-shot sh-hero__ph1" src={c.art.gifts} width={616} height={1256} alt="" />
+          <img className="sh-shot sh-hero__ph1" src={c.art.details} width={616} height={1256} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sh-shot sh-hero__ph2" src={c.art.home} width={616} height={1256} alt="" />
+          <img className="sh-shot sh-hero__ph2" src={c.art.stats} width={616} height={1256} alt="" />
           <PhoneFrame className="sh-hero__ph3">
             <CelebrationScene locale={locale} />
           </PhoneFrame>
@@ -41,7 +41,7 @@ export function ShHero({ content: c, locale = "en" }: { content: typeof SH_HERO;
             </span>
           </div>
           <div className="sh-card v2-float sh-hero__saved">
-            <span className="sh-tick"><Icon name="check" strokeWidth={2.6} /></span>
+            <span className="sh-tick"><Icon name="check" /></span>
             <span>
               <span className="sh-card__title">{c.saved.title}</span>
               <span className="sh-card__sub">{c.saved.sub}</span>

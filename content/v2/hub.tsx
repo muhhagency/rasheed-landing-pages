@@ -12,7 +12,7 @@ export const HUB_TITLE = "Rasheed: One tap. Every receipt.";
 
 // Plain-text version of the hero lead, for metadata.
 export const HUB_DESCRIPTION =
-  "Tap your phone on TapCeipt at checkout and the receipt lands in Rasheed, organized and saved. Built for shoppers, the stores they buy from, and the teams that spend.";
+  "Rasheed now features TapCeipt contactless technology. Tap your phone on a TapCeipt device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.";
 
 export const HUB = {
   logoAlt: "Rasheed",
@@ -20,6 +20,9 @@ export const HUB = {
   pauseLabel: "Pause background video",
   playLabel: "Play background video",
   heroAlt: "A customer taps a phone on the TapCeipt device at a cafe counter",
+  // Panel layout only: chip over the video panel. Draft copy (owner to approve);
+  // the words are the ones printed on the TapCeipt device.
+  panelChip: "Tap for receipt",
   news: {
     href: "/news",
     tag: "New",
@@ -27,22 +30,15 @@ export const HUB = {
     mobile: "PDF receipts for every phone",
   },
   badge: "The paperless receipt",
+  // Owner review (Dec 2026): the client's text, tightened and approved by the owner.
   headline: {
-    label: "One tap. Every receipt.",
-    lead: "One tap.",
-    lines: [
-      { text: "Every receipt.", icon: "receipt" },
-      { text: "Every gift.", icon: "gift" },
-      { text: "Every voucher.", icon: "ticket" },
-      { text: "Every reward.", icon: "star" },
-    ] as { text: string; icon: IconName }[],
+    label: "Healthy, paperless, digital receipts. One tap, no internet needed.",
+    lines: ["Healthy, paperless, digital receipts.", "One tap, no internet needed."],
   },
-  // The second sentence is desktop only (Mobile canvas drops it).
-  lead: <>Tap your phone on <TapCeipt /> at checkout and the receipt lands in Rasheed, organized and saved.</>,
-  leadMore: "Built for shoppers, the stores they buy from, and the teams that spend.",
+  lead: <>Rasheed now features <TapCeipt /> contactless technology. Tap your phone on a <TapCeipt /> device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
-    { label: "Get the app", href: "/app", variant: "primary", icon: "download" },
+    { label: "For you", href: "/app", variant: "primary", icon: "arrowRight" },
     { label: "For retailers", href: "/for-retailers", variant: "ghost", icon: "arrowRight" },
     { label: "For corporates", href: "/for-corporates", variant: "ghost", icon: "arrowRight" },
   ] as HubCta[],

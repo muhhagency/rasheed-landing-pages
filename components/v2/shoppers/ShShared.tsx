@@ -4,7 +4,7 @@ import { Checks } from "@/components/v2/ui/Checks";
 import { Icon } from "@/components/v2/ui/Icon";
 import { Section } from "@/components/v2/ui/Section";
 
-// Shared Pocket, with the family as its main use case.
+// Shared Pocket: the family Pocket and a Fallah being settled.
 export function ShShared({ content: c }: { content: typeof SH_SHARED }) {
   return (
     <Section id={c.id} tone="up" labelledBy="sh-shared" className="sh-tight">
@@ -19,9 +19,11 @@ export function ShShared({ content: c }: { content: typeof SH_SHARED }) {
           <div className="sh-art__stage">
             <div className="sh-glow sh-glow--violet" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sh-shot sh-shared__settle" src={c.settle.src} width={616} height={1256} alt={c.settle.alt} loading="lazy" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="sh-shot sh-shared__phone" src={c.phone.src} width={616} height={1256} alt={c.phone.alt} loading="lazy" />
             <div className="sh-card sh-shared__chip" aria-hidden="true">
-              <span className="sh-tick"><Icon name="pie" strokeWidth={2.2} /></span>
+              <span className="sh-tick"><Icon name="pie" /></span>
               <span>
                 <span className="sh-card__title">{c.chip.title}</span>
                 <span className="sh-card__sub">{c.chip.sub}</span>

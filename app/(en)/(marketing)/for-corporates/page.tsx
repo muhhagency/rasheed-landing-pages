@@ -15,7 +15,7 @@ import { FinalCta } from "@/components/v2/corporates/FinalCta";
 export const metadata: Metadata = {
   title: META.title,
   description: META.description,
-  alternates: { canonical: "/for-corporates", languages: { en: "/for-corporates", ar: "/ar/for-corporates" } },
+  alternates: { canonical: "/for-corporates" },
   openGraph: { title: META.title, description: META.description, url: "/for-corporates" },
 };
 
