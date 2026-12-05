@@ -55,7 +55,7 @@ export function SiteHeader({ page, locale = "en" }: { page: Exclude<PageKey, "hu
           {cta("v2-btn v2-btn--primary v2-btn--sm")}
         </nav>
         <button type="button" className="v2-header__menu" aria-expanded={open} aria-controls="v2-mobile-menu" aria-label={open ? t.closeMenu : t.openMenu} onClick={() => setOpen(!open)}>
-          <Icon name={open ? "close" : "menu"} strokeWidth={2} />
+          <Icon name={open ? "close" : "menu"} />
         </button>
       </div>
       {open && (

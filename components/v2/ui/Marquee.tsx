@@ -22,7 +22,7 @@ export function Marquee({ label, items, seconds = 60, variant, pauseLabel = "Pau
         </div>
       </div>
       <button type="button" className="v2-marquee__toggle" aria-label={`${paused ? playLabel : pauseLabel} ${label}`} onClick={() => setPaused(!paused)}>
-        <Icon name={paused ? "playSolid" : "pause"} strokeWidth={0} />
+        <Icon name={paused ? "playSolid" : "pause"} />
       </button>
     </div>
   );

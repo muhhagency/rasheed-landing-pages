@@ -10,7 +10,7 @@ export function HubNewsPill({ href, tag, desktop, mobile }: {
       <span className="hub-pill__tag">{tag}</span>
       <span className="hub-desk-only">{desktop}</span>
       <span className="hub-mob-only">{mobile}</span>
-      <Icon name="arrowRight" strokeWidth={2} />
+      <Icon name="arrowRight" />
     </Link>
   );
 }

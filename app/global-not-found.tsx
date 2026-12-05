@@ -13,7 +13,7 @@ export default function GlobalNotFound() {
         <div className="tone-stage v2-page">
           <main id="main" className="v2-container v2-section">
             <h1 className="v2-h2">Page not found.</h1>
-            <p className="v2-lead">This page does not exist. <Link href="/">Go to the home page</Link> · <Link href="/ar" lang="ar">الصفحة الرئيسية</Link></p>
+            <p className="v2-lead">This page does not exist. <Link href="/">Go to the home page</Link></p>
           </main>
         </div>
       </body>

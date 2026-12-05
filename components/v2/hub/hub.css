@@ -94,12 +94,14 @@
   padding-block: var(--spacing-2xs); padding-inline: 10px;
   border-radius: var(--radius-pill);
   background: var(--stage-accent); color: var(--stage-deep);
-  font-size: 12px; font-weight: var(--font-weight-bold);
+  font-size: 12px; font-weight: var(--font-weight-semibold);
 }
 .hub-pill svg { inline-size: 14px; block-size: 14px; flex-shrink: 0; }
 [dir="rtl"] .hub-pill svg, [dir="rtl"] .hub-ctas .v2-btn--ghost svg { transform: scaleX(-1); }
 
-.hub-h1.v2-h1 { font-size: clamp(56px, 5.84vw, 84px); line-height: 1.12; letter-spacing: -0.035em; }
+.hub-h1.v2-h1 { font-size: clamp(40px, 3.6vw, 56px); line-height: var(--line-height-title); letter-spacing: -0.035em; max-inline-size: 1000px; }
+.hub-h1__line { display: block; }
+.hub-h1__line + .hub-h1__line { color: var(--stage-accent); }
 
 .hub-lead { margin: 0; font-size: 20px; line-height: 1.5; color: var(--stage-ink-84); max-inline-size: 580px; }
 
@@ -160,7 +162,7 @@
   .hub-pill__tag { padding-block: 3px; padding-inline: var(--spacing-xs); font-size: 11px; }
   .hub-pill svg { inline-size: 13px; block-size: 13px; }
   .hub-main .v2-badge { font-size: 13px; padding-block: 6px; padding-inline: 9px 12px; }
-  .hub-h1.v2-h1 { font-size: 44px; line-height: 1.12; }
+  .hub-h1.v2-h1 { font-size: 36px; line-height: 1.12; }
   .hub-lead { font-size: 16px; }
 
   .hub-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block-start: var(--spacing-2xs); }
@@ -189,6 +191,25 @@
 @media (max-width: 360px) {
   .hub-footer { flex-wrap: wrap; }
 }
+
+/* Phones: the owner-approved hero text is longer than the canvas copy, so the
+   photo gets a fixed height and the text starts below its bright centre. The
+   hub may scroll a little; nothing is cut. Tablets and phones. */
+@media (max-width: 900px) {
+  .hub-media__img { block-size: 125vw; }
+  .hub-media__scrim {
+    inset-block-end: auto;
+    block-size: 125vw;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--stage-deep) 50%, transparent) 0%,
+      color-mix(in srgb, var(--stage-deep) 5%, transparent) 16%,
+      color-mix(in srgb, var(--stage-deep) 18%, transparent) 42%,
+      color-mix(in srgb, var(--stage-deep) 85%, transparent) 70%,
+      var(--stage-deep) 100%);
+  }
+  .hub-main { justify-content: flex-start; padding-block-start: 62vw; }
+}
+@media (max-width: 600px) { .hub-h1.v2-h1 { font-size: 32px; } }
 
 /* ---------- Arabic ---------- */
 /* Arabic glyphs need a taller line than 1.12em, so the rotating line gets a

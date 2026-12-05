@@ -43,7 +43,7 @@ export function HubPauseButton({ videoId = "hub-video", pauseLabel, playLabel }:
       aria-label={playing ? pauseLabel : playLabel}
       onClick={toggle}
     >
-      <Icon name={playing ? "pause" : "playSolid"} strokeWidth={0} />
+      <Icon name={playing ? "pause" : "playSolid"} />
     </button>
   );
 }

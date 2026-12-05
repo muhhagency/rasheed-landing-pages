@@ -13,7 +13,7 @@ export function WhySwitch({ content }: { content: typeof WhyContent }) {
           <h3 className="co-why__label">{content.before.label}</h3>
           <ul className="co-why__list">
             {content.before.items.map((t) => (
-              <li key={t}><Icon name="close" strokeWidth={2} className="co-why__x" />{t}</li>
+              <li key={t}><Icon name="close" className="co-why__x" />{t}</li>
             ))}
           </ul>
         </div>
@@ -21,7 +21,7 @@ export function WhySwitch({ content }: { content: typeof WhyContent }) {
           <h3 className="co-why__label co-why__label--after">{content.after.label}</h3>
           <ul className="co-why__list">
             {content.after.items.map((t) => (
-              <li key={t}><Icon name="check" strokeWidth={2.2} className="co-why__check" />{t}</li>
+              <li key={t}><Icon name="check" className="co-why__check" />{t}</li>
             ))}
           </ul>
         </div>

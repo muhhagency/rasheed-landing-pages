@@ -6,7 +6,7 @@ import { Section } from "@/components/v2/ui/Section";
 export function ShSpending({ content: c }: { content: typeof SH_SPENDING }) {
   const [home, details] = c.phones;
   return (
-    <Section id={c.id} tone="down" labelledBy="sh-details" className="sh-tight sh-spending">
+    <Section id={c.id} tone="raised" labelledBy="sh-details" className="sh-tight sh-spending">
       <div className="v2-split">
         <div className="sh-art sh-art--phones">
           <div className="sh-art__stage">

@@ -1,6 +1,13 @@
 // Locales for the redesign. English lives at the root, Arabic under /ar.
 export type Locale = "en" | "ar";
 
+// Arabic is hidden until the Arabic pass (owner review, Dec 2026). Its pages
+// sit in app/_ar (a private folder, so not routed) and content/v2/ar. While
+// this is false the language switch renders nothing and the sitemap lists
+// English only. To bring Arabic back: move app/_ar back to app/(ar), drop the
+// two tsconfig excludes, set this to true and restore the hreflang alternates.
+export const ARABIC_LIVE = false;
+
 // Prefix a site path for a locale: ("ar", "/app") -> "/ar/app", ("ar", "/") -> "/ar".
 export function localePath(locale: Locale, path: string): string {
   if (locale === "en") return path;

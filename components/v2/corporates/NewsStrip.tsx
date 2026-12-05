@@ -12,7 +12,7 @@ export function NewsStrip({ content }: { content: typeof NewsContent }) {
           <h2 id="co-news" className="co-news__title">{content.title}</h2>
           <div className="co-news__aside">
             <span className="co-news__sample">{content.sample}</span>
-            <Link href={content.href} className="co-link">{content.all}<Icon name="arrowRight" strokeWidth={2} /></Link>
+            <Link href={content.href} className="co-link">{content.all}<Icon name="arrowRight" /></Link>
           </div>
         </div>
         <div className="co-news__grid">
@@ -28,7 +28,7 @@ export function NewsStrip({ content }: { content: typeof NewsContent }) {
                 </div>
                 <h3 className="co-news__ctitle"><TextWithTapCeipt text={c.title} /></h3>
                 <Link href={content.href} className="co-link co-news__more">
-                  {content.more}<span className="v2-sr">: {c.title.replace("{TapCeipt}", "TapCeipt")}</span><Icon name="arrowRight" strokeWidth={2} />
+                  {content.more}<span className="v2-sr">: {c.title.replace("{TapCeipt}", "TapCeipt")}</span><Icon name="arrowRight" />
                 </Link>
               </div>
             </article>

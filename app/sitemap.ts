@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ARABIC_LIVE } from "@/components/v2/i18n";
 
 const SITE_URL = "https://rasheedapp.com";
 
@@ -14,10 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/for-retailers`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/for-corporates`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/news`, changeFrequency: "weekly", priority: 0.6 },
+    ...(ARABIC_LIVE ? [
     { url: `${SITE_URL}/ar`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/ar/app`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ar/for-retailers`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ar/for-corporates`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ar/news`, changeFrequency: "weekly", priority: 0.6 },
+    ] satisfies MetadataRoute.Sitemap : []),
   ];
 }

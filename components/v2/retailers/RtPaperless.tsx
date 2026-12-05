@@ -19,7 +19,7 @@ export function RtPaperless({ content }: { content: typeof RT_PAPERLESS }) {
           <h3 className="rt-why__label">{c.paper.label}</h3>
           <ul className="rt-why__list rt-why__list--paper">
             {c.paper.items.map((t) => (
-              <li key={t}><Icon name="close" strokeWidth={2} /><span>{t}</span></li>
+              <li key={t}><Icon name="close" /><span>{t}</span></li>
             ))}
           </ul>
           <PaperReceiptArt />
@@ -39,7 +39,7 @@ export function RtPaperless({ content }: { content: typeof RT_PAPERLESS }) {
             <h3 className="rt-why__label rt-why__label--accent">{c.digital.label}</h3>
             <ul className="rt-why__list">
               {c.digital.items.map((t) => (
-                <li key={t}><Icon name="check" strokeWidth={2.2} /><span>{t}</span></li>
+                <li key={t}><Icon name="check" /><span>{t}</span></li>
               ))}
             </ul>
           </div>

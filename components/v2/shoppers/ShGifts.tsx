@@ -25,7 +25,7 @@ export function ShGifts({ content: c }: { content: typeof SH_GIFTS }) {
                 <span className="sh-card__title">{c.delivery.title}</span>
                 <span className="sh-card__sub">{c.delivery.sub}</span>
               </span>
-              <span className="sh-tick"><Icon name="check" strokeWidth={2.6} /></span>
+              <span className="sh-tick"><Icon name="check" /></span>
             </div>
           </div>
         </div>

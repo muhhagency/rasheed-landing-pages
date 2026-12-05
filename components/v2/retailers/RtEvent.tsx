@@ -20,7 +20,7 @@ export function RtEvent({ event }: { event: typeof RT_PROOF.event }) {
       <div className="rt-event__ctas">
         <a className="v2-btn v2-btn--primary rt-event__btn" href={e.register.href}>
           {e.register.label}
-          <Icon name="arrowRight" strokeWidth={2} />
+          <Icon name="arrowRight" />
         </a>
         <a className="v2-btn v2-btn--ghost rt-event__btn" href={e.all.href}>{e.all.label}</a>
       </div>

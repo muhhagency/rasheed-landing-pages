@@ -10,7 +10,7 @@ import { HUB, HUB_TITLE, HUB_DESCRIPTION } from "@/content/v2/hub";
 export const metadata: Metadata = {
   title: HUB_TITLE,
   description: HUB_DESCRIPTION,
-  alternates: { canonical: "/", languages: { en: "/", ar: "/ar" } },
+  alternates: { canonical: "/" },
   openGraph: { title: HUB_TITLE, description: HUB_DESCRIPTION, url: "/" },
 };
 
@@ -28,7 +28,6 @@ export default function HubPage() {
           badge={HUB.badge}
           headline={HUB.headline}
           lead={HUB.lead}
-          leadMore={HUB.leadMore}
           ctaLabel={HUB.ctaLabel}
           ctas={HUB.ctas}
         />
