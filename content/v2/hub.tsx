@@ -20,6 +20,9 @@ export const HUB = {
   pauseLabel: "Pause background video",
   playLabel: "Play background video",
   heroAlt: "A customer taps a phone on the TapCeipt device at a cafe counter",
+  // Panel layout only: chip over the video panel. Draft copy (owner to approve);
+  // the words are the ones printed on the TapCeipt device.
+  panelChip: "Tap for receipt",
   news: {
     href: "/news",
     tag: "New",
@@ -35,7 +38,7 @@ export const HUB = {
   lead: <>Rasheed now features <TapCeipt /> contactless technology. Tap your phone on a <TapCeipt /> device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
-    { label: "Get the app", href: "/app", variant: "primary", icon: "download" },
+    { label: "For you", href: "/app", variant: "primary", icon: "arrowRight" },
     { label: "For retailers", href: "/for-retailers", variant: "ghost", icon: "arrowRight" },
     { label: "For corporates", href: "/for-corporates", variant: "ghost", icon: "arrowRight" },
   ] as HubCta[],

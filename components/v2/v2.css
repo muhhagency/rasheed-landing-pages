@@ -88,19 +88,25 @@ html { background: var(--stage-deep); }
 }
 .v2-badge svg { inline-size: 16px; block-size: 16px; flex-shrink: 0; }
 
-/* Buttons */
+/* Buttons: Design System v2 Button (Core, size lg: 48px, radius 12, padding 24,
+   gap 12, Inter Semi Bold 16). On the stage, primary is mint with purple text
+   and outline is a 1px light line with white text, so both read on dark. */
 .v2-btn {
-  block-size: 56px; box-sizing: border-box; padding-inline: 24px; border-radius: var(--radius-control);
+  block-size: 48px; box-sizing: border-box; padding-inline: 24px; border-radius: var(--radius-control);
+  border: 1px solid transparent;
   font-size: 16px; font-weight: var(--font-weight-semibold); text-decoration: none;
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; inline-size: fit-content;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; inline-size: fit-content;
+  white-space: nowrap;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.v2-btn svg { inline-size: 18px; block-size: 18px; flex-shrink: 0; }
-.v2-btn--primary { background: var(--surface-action); color: var(--stage-deep); }
-.v2-btn--primary:hover { background: var(--surface-action-hover); color: var(--stage-deep); }
-.v2-btn--ghost { border: 1.5px solid var(--stage-line-strong); background: color-mix(in srgb, var(--stage-deep) 28%, transparent); color: var(--stage-ink); }
-.v2-btn--ghost:hover { border-color: var(--stage-accent); color: var(--stage-ink); }
-.v2-btn--sm { block-size: 40px; padding-inline: 18px; border-radius: 10px; font-size: 15px; }
+.v2-btn svg { inline-size: 20px; block-size: 20px; flex-shrink: 0; }
+.v2-btn--primary { background: var(--surface-action); color: var(--surface-pocket); }
+.v2-btn--primary:hover { background: var(--surface-action-hover); color: var(--surface-pocket); }
+.v2-btn--ghost { border-color: var(--stage-line-strong); background: transparent; color: var(--stage-ink); }
+.v2-btn--ghost:hover { border-color: var(--stage-ink); background: var(--stage-fill); color: var(--stage-ink); }
+/* size md: 40px, padding 16, gap 8 */
+.v2-btn--sm { block-size: 40px; padding-inline: 16px; gap: 8px; font-size: 16px; }
+.v2-btn--sm svg { inline-size: 18px; block-size: 18px; }
 .v2-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 @media (max-width: 600px) {
   .v2-btn-row--stack { flex-direction: column; align-items: stretch; }
