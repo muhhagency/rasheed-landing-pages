@@ -12,7 +12,7 @@ export const HUB_TITLE = "Rasheed: One tap. Every receipt.";
 
 // Plain-text version of the hero lead, for metadata.
 export const HUB_DESCRIPTION =
-  "Rasheed now works with TapCeipt contactless technology. Tap your phone on a TapCeipt device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.";
+  "Rasheed now features TapCeipt contactless technology. Tap your phone on a TapCeipt device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.";
 
 export const HUB = {
   logoAlt: "Rasheed",
@@ -32,7 +32,7 @@ export const HUB = {
     label: "Healthy, paperless, digital receipts. One tap, no internet needed.",
     lines: ["Healthy, paperless, digital receipts.", "One tap, no internet needed."],
   },
-  lead: <>Rasheed now works with <TapCeipt /> contactless technology. Tap your phone on a <TapCeipt /> device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.</>,
+  lead: <>Rasheed now features <TapCeipt /> contactless technology. Tap your phone on a <TapCeipt /> device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
     { label: "Get the app", href: "/app", variant: "primary", icon: "download" },
