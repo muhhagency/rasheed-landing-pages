@@ -113,6 +113,19 @@ html { background: var(--stage-deep); }
   .v2-btn-row--stack .v2-btn { inline-size: 100%; }
 }
 
+/* Store buttons: Design System v2 "Store button", Tone=light */
+.v2-store {
+  display: inline-flex; align-items: center; gap: 12px;
+  block-size: 56px; box-sizing: border-box; padding-inline: 20px; border-radius: var(--radius-control);
+  background: var(--neutral-white); color: var(--neutral-700); text-decoration: none;
+  transition: background-color .15s ease;
+}
+.v2-store:hover { background: var(--surface-action-hover); color: var(--neutral-700); }
+.v2-store__glyph { inline-size: 28px; block-size: 28px; flex-shrink: 0; }
+.v2-store__text { display: flex; flex-direction: column; text-align: start; }
+.v2-store__lead { font-size: 12px; line-height: 20px; }
+.v2-store__name { font-size: 16px; line-height: 24px; font-weight: var(--font-weight-semibold); white-space: nowrap; }
+
 /* Check list */
 .v2-checks { list-style: none; margin: 28px 0 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.45; color: var(--stage-ink); }
 .v2-checks li { display: flex; gap: 12px; align-items: flex-start; }

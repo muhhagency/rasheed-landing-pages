@@ -15,9 +15,8 @@ export type ShCta = { label: string; href: string; variant: "primary" | "ghost";
 
 const GET_APP: ShCta = { label: "Get the app", href: CONTACT.appHref, variant: "primary", icon: "download" };
 
-// "See how it works" jumps to the capture section: down from the hero, up from the final CTA.
+// "See how it works" jumps down from the hero to the capture section.
 const HERO_CTAS: ShCta[] = [GET_APP, { label: "See how it works", href: "#capture", variant: "ghost", icon: "arrowDown" }];
-const END_CTAS: ShCta[] = [GET_APP, { label: "See how it works", href: "#capture", variant: "ghost", icon: "arrowUp" }];
 
 export const SH_HERO = {
   badge: { icon: "user" as IconName, label: "For shoppers" },
@@ -26,11 +25,13 @@ export const SH_HERO = {
   lead: "Rasheed is not just a digital receipts wallet, it's your friendly budgeting and expenses tracker that enables you to log every expense in an easy way and see exactly where your money goes.",
   ctas: HERO_CTAS,
   note: <>Free on <a href={CONTACT.iosHref} target="_blank" rel="noopener noreferrer">iPhone</a> and <a href={CONTACT.androidHref} target="_blank" rel="noopener noreferrer">Android</a>. Start without an account.</>,
+  // Back to front: Statistics, Home, then a TapCeipt receipt's front (still).
   art: {
-    details: "/v2/ph-scr-details.webp",
     stats: "/v2/ph-scr-stats.webp",
+    home: "/v2/ph-scr-home.webp",
+    front: "/v2/front-barcode.webp",
     label:
-      "The Rasheed app: the Statistics screen with total expenses, budget and a monthly comparison, a receipt's details with its items and tax invoice, and a receipt being flipped to reveal +10 Green Points",
+      "The Rasheed app: the Statistics screen with total expenses, budget and a monthly comparison, the home screen with Pockets and recent expenses, and the front of a Rasheed Store receipt with its items, total and barcode",
   },
   earned: { kicker: "You earned", value: "+10 Green Points" },
   saved: { title: "Expense saved", sub: "Corner Café · Coffee" },
@@ -38,7 +39,7 @@ export const SH_HERO = {
 
 export const SH_CAPTURE = {
   id: "capture",
-  badge: { icon: "camera" as IconName, label: "Capture" },
+  badge: { icon: "receipt" as IconName, label: "Log it your way" },
   title: "Add any expense, any way you like.",
   feature: {
     tag: "No internet",
@@ -144,7 +145,7 @@ export const SH_POCKETS = {
   id: "pockets",
   badge: { icon: "wallet" as IconName, label: "Pockets" },
   title: "A Pocket for every purpose.",
-  lead: "Keep your expenses apart. Make a Pocket for the home, one for the car and one just for you, each with its own budget.",
+  lead: "Keep your expenses apart. Make a Pocket for the home, one for the car and one just for you, each with its own budget. Share a Pocket with your family and spend together.",
   phone: {
     src: "/v2/ph-scr-pockets.webp",
     alt: "The Pockets screen in Rasheed: three Pockets called Essentials, Family and Car, each with what was spent, what is left and its monthly cycle",
@@ -153,12 +154,17 @@ export const SH_POCKETS = {
 
 export const SH_BUDGET = {
   id: "budgeting",
-  badge: { icon: "sliders" as IconName, label: "Budgets" },
+  badge: { icon: "sliders" as IconName, label: "Smart budgets" },
   title: "Plan your month before you spend it.",
   lead: "Set a budget for each Pocket and split it into Slices for groceries, bills or fuel. Choose its cycle, and always see how much is left.",
   phone: {
     src: "/v2/ph-scr-budget.webp",
     alt: "Setting a Pocket budget in Rasheed: a limit of 5,000, a cycle of weekly, monthly or yearly, and Slices with 1,500 of the 5,000 already sliced",
+  },
+  // Second phone: the same budget split into Slices.
+  slices: {
+    src: "/v2/ph-scr-slices.webp",
+    alt: "The budget's Slices in Rasheed: 3,000 of 5,000 sliced into Groceries 1,000, Bills 900, Fuel 600 and Dining 500, with 2,000 left to slice",
   },
 };
 
@@ -210,6 +216,5 @@ export const SH_CTA = {
   id: "get-app",
   title: "Start using Rasheed today.",
   lead: "Get your first receipt in seconds. No account needed.",
-  ctas: END_CTAS,
   note: <>Free on <a href={CONTACT.iosHref} target="_blank" rel="noopener noreferrer">iPhone</a> and <a href={CONTACT.androidHref} target="_blank" rel="noopener noreferrer">Android</a></>,
 };

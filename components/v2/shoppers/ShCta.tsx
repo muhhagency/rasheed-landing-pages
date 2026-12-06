@@ -1,5 +1,5 @@
 import type { SH_CTA } from "@/content/v2/shoppers";
-import { Button } from "@/components/v2/ui/Button";
+import { StoreButton } from "@/components/v2/ui/StoreButton";
 
 export function ShCta({ content: c }: { content: typeof SH_CTA }) {
   return (
@@ -8,10 +8,9 @@ export function ShCta({ content: c }: { content: typeof SH_CTA }) {
         <div className="sh-cta__panel">
           <h2 id="sh-cta" className="sh-cta__title">{c.title}</h2>
           <p className="sh-cta__lead">{c.lead}</p>
-          <div className="v2-btn-row v2-btn-row--stack sh-cta__btns">
-            {c.ctas.map((b) => (
-              <Button key={b.label} href={b.href} variant={b.variant} iconEnd={b.icon}>{b.label}</Button>
-            ))}
+          <div className="v2-btn-row sh-cta__btns">
+            <StoreButton store="appstore" />
+            <StoreButton store="googleplay" />
           </div>
           <p className="sh-cta__note">{c.note}</p>
         </div>

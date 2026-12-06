@@ -4,16 +4,26 @@ import { Section } from "@/components/v2/ui/Section";
 
 type Content = typeof SH_POCKETS | typeof SH_BUDGET;
 
-// One app screen beside a heading and lead. Used by the Pockets and
-// Budgets sections; `flip` puts the phone on the inline-start side.
+// One app screen (or two, when the content has `slices`) beside a heading and
+// lead. Used by the Pockets and Smart budgets sections; `flip` puts the
+// phones on the inline-start side.
 export function ShPhoneSplit({ content: c, tone, flip = false }: { content: Content; tone: "down" | "up"; flip?: boolean }) {
   const headingId = `sh-${c.id}`;
   const phone = (
     <div className="sh-art sh-art--phones">
       <div className="sh-art__stage">
         <div className={`sh-glow ${flip ? "sh-glow--green" : "sh-glow--violet"}`} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="sh-shot sh-split__phone" src={c.phone.src} width={616} height={1256} alt={c.phone.alt} loading="lazy" />
+        {"slices" in c ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sh-shot sh-split__back" src={c.phone.src} width={616} height={1256} alt={c.phone.alt} loading="lazy" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sh-shot sh-split__front" src={c.slices.src} width={616} height={1256} alt={c.slices.alt} loading="lazy" />
+          </>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img className="sh-shot sh-split__phone" src={c.phone.src} width={616} height={1256} alt={c.phone.alt} loading="lazy" />
+        )}
       </div>
     </div>
   );
