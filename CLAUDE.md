@@ -129,6 +129,7 @@ English only for now. The Arabic pages are kept but not built until the Arabic p
 - No `localStorage`, no browser storage.
 - Accessibility: semantic landmarks, visible focus states using `--border-focus`, alt text on every image, WCAG AA contrast minimum.
 - Motion: CSS keyframes only, every animation capped to a finite iteration count, and a resting state under `prefers-reduced-motion: reduce`. Exceptions that run continuously must have a visible pause control (WCAG 2.2.2): the hub background video and the testimonial rows (`components/v2/ui/Marquee.tsx`, which also pauses on hover and keyboard focus).
+- Scroll-linked motion uses CSS `animation-timeline` (`view()` / `scroll()`) inside `@supports`, so browsers without it show the page at rest. The Shoppers page motion lives in the `MOTION` block at the end of `shoppers.css`: expressive in the hero (entrance, fan-out, a 3-time float, scroll depth), subtle in the sections (reveals, phones sliding in, staggered lists, hover lift), all inside `prefers-reduced-motion: no-preference`.
 - Logical properties only (`inset-inline-start`, `padding-block`, `inline-size`), never left/right.
 
 ## Assets

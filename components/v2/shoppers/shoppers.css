@@ -612,3 +612,101 @@
 :lang(ar) .sh-hero__lead, :lang(ar) .sh-capture__body, :lang(ar) .sh-way__body,
 :lang(ar) .sh-flip__lead, :lang(ar) .sh-flipcard__body, :lang(ar) .sh-quote__text,
 :lang(ar) .sh-faq__more, :lang(ar) .sh-cta__lead { line-height: 1.7; }
+
+/* ============================================================
+   MOTION (owner request, Dec 2026): expressive hero, subtle sections.
+   Everything here runs only when the visitor allows motion. Time-based
+   animations play once (the float a fixed 3 times). Scroll-linked ones
+   need animation-timeline support; browsers without it show the page
+   at rest, nothing hidden. Each animation drives its own property
+   (opacity, translate, rotate, scale, transform) so they combine.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Hero text: lines rise in, one after another ---------- */
+  .sh-hero__text > * { animation: sh-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .sh-hero__text > :nth-child(1) { animation-delay: .05s; }
+  .sh-hero__text > :nth-child(2) { animation-delay: .15s; }
+  .sh-hero__text > :nth-child(3) { animation-delay: .3s; }
+  .sh-hero__text > :nth-child(4) { animation-delay: .42s; }
+  .sh-hero__text > :nth-child(5) { animation-delay: .52s; }
+
+  /* ---------- Hero phones: start stacked, fan out, then float ---------- */
+  .sh-hero__ph1 { --r: -8deg; --fx: 190px; --fy: 60px; --d: .35s; --fd: 1.9s; }
+  .sh-hero__ph2 { --r: 0deg; --fx: 0px; --fy: 140px; --d: .25s; --fd: 2.3s; }
+  .sh-hero__ph3 { --r: 7deg; --fx: -180px; --fy: 40px; --d: .45s; --fd: 2.1s; }
+  .sh-hero__art .sh-shot {
+    animation:
+      sh-fan 1.3s cubic-bezier(.16, 1, .3, 1) var(--d) both,
+      sh-bob 4.2s ease-in-out var(--fd) 3;
+  }
+
+  /* ---------- Hero chips: pop in after the phones, then float ---------- */
+  .sh-hero__earned, .sh-hero__saved { animation: sh-pop .7s cubic-bezier(.34, 1.56, .64, 1) var(--d) both, v2-float 5s ease-in-out var(--fd) 3; }
+  .sh-hero__earned { --d: 1.15s; --fd: 1.9s; }
+  .sh-hero__saved { --d: 1.35s; --fd: 2.4s; }
+
+  /* ---------- Sections (subtle): reveal as they scroll into view ---------- */
+  @supports (animation-timeline: view()) {
+    .v2-section .v2-badge, .v2-section .v2-h2, .v2-section .v2-lead,
+    .v2-section .v2-checks li, .sh-flip__lead,
+    .sh-capture__feature, .sh-way, .sh-flipcard,
+    .sh-faq__list > *, .sh-cta__panel {
+      animation: sh-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    /* Lists arrive one after another */
+    .v2-checks li:nth-child(2), .sh-way:nth-child(2), .sh-flipcard:nth-child(2) { animation-range: entry 6% entry 51%; }
+    .v2-checks li:nth-child(3), .sh-way:nth-child(3), .sh-flipcard:nth-child(3) { animation-range: entry 12% entry 57%; }
+    .sh-way:nth-child(4), .sh-flipcard:nth-child(4) { animation-range: entry 18% entry 63%; }
+    .sh-way__icon { animation: sh-icon-pop linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+
+    /* Phones slide in and settle; in two-phone pairs the back one fans out
+       from behind the front one */
+    .sh-art:not(.sh-hero__art) .sh-shot { animation: sh-phone-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .sh-spending__home, .sh-split__back, .sh-shared__settle { --px: 90px; }
+    .sh-art:not(.sh-hero__art) .sh-card { animation: sh-reveal linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+  }
+
+  /* ---------- Hero scroll depth: layers drift at different speeds ---------- */
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 901px) {
+      .sh-hero__art .sh-shot, .sh-hero__earned, .sh-hero__saved {
+        animation-name: sh-fan, sh-bob, sh-depth;
+        animation-duration: 1.3s, 4.2s, auto;
+        animation-timing-function: cubic-bezier(.16, 1, .3, 1), ease-in-out, linear;
+        animation-delay: var(--d), var(--fd), 0s;
+        animation-iteration-count: 1, 3, 1;
+        animation-fill-mode: both, none, both;
+        animation-timeline: auto, auto, scroll(root);
+        animation-range: normal, normal, 0 90vh;
+      }
+      .sh-hero__earned, .sh-hero__saved {
+        animation-name: sh-pop, v2-float, sh-depth;
+        animation-duration: .7s, 5s, auto;
+        animation-timing-function: cubic-bezier(.34, 1.56, .64, 1), ease-in-out, linear;
+      }
+      .sh-hero__ph1 { --depth: -40px; }
+      .sh-hero__ph2 { --depth: -90px; }
+      .sh-hero__ph3 { --depth: -150px; }
+      .sh-hero__earned { --depth: -210px; }
+      .sh-hero__saved { --depth: -240px; }
+    }
+  }
+
+  /* ---------- Hover lift ---------- */
+  /* (Testimonials sit in the marquee, which scrolls on its own: no reveal there.) */
+  .sh-flipcard, .sh-capture__feature, .sh-quote { transition: transform .25s ease; }
+  .sh-flipcard:hover, .sh-capture__feature:hover, .sh-quote:hover { transform: translateY(-6px); }
+  .sh-way:hover .sh-way__icon { transform: scale(1.08); }
+  .sh-way__icon { transition: transform .25s ease; }
+}
+
+@keyframes sh-rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes sh-fan { from { opacity: 0; translate: var(--fx) var(--fy); rotate: 0deg; scale: .92; } to { opacity: 1; translate: 0 0; rotate: var(--r); scale: 1; } }
+@keyframes sh-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes sh-pop { from { opacity: 0; scale: .6; } }
+@keyframes sh-depth { to { transform: translateY(var(--depth, 0)); } }
+@keyframes sh-reveal { from { opacity: 0; translate: 0 32px; } }
+@keyframes sh-icon-pop { from { scale: .4; opacity: 0; } }
+@keyframes sh-phone-in { from { opacity: 0; translate: var(--px, 0) 60px; } }
