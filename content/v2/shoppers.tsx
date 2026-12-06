@@ -112,7 +112,7 @@ export const SH_SPENDING = {
     "Pockets show what you spent and what is left this month",
   ],
   phones: [
-    { src: "/v2/ph-scr-home.webp", alt: "Rasheed home screen with a pocket, add expense buttons and recent expenses" },
+    { src: "/v2/ph-scr-home-v2.webp", alt: "Rasheed home screen with 9,318 left to spend this month, the All pockets card, add expense buttons and recent expenses" },
     { src: "/v2/ph-scr-details.webp", alt: "Receipt details with items, tax invoice, category and payment" },
   ],
 };
