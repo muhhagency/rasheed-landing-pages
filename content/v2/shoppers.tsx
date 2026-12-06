@@ -46,7 +46,13 @@ export const SH_CAPTURE = {
     title: "Tap it",
     body: <>Powered by <TapCeipt /> technology, your receipts are healthy, digital, and accessible with a single tap.</>,
     // Generated scene with the real TapCeipt face print and the real app receipt screen composited in.
-    image: { src: "/v2/tap-card-photo.webp", width: 1264, height: 848, alt: "A hand holding a phone with a Rasheed Store receipt up to the TapCeipt device, which reads Tap for receipt, on a café counter" },
+    image: {
+      src: "/v2/tap-card-photo-1580.webp",
+      srcSet: "/v2/tap-card-photo-1580.webp 1580w, /v2/tap-card-photo-3160.webp 3160w",
+      sizes: "(max-width: 900px) 100vw, 680px",
+      width: 1580, height: 1060,
+      alt: "A hand holding a phone with a Rasheed Store receipt up to the TapCeipt device, which reads Tap for receipt, on a café counter",
+    },
   },
   ways: [
     { icon: "pencil", title: "Write it", body: "Type it in. It takes a few seconds." },
