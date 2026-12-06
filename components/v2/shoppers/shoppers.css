@@ -126,7 +126,16 @@
   inset-block-start: 170px;
   inline-size: 260px;
   rotate: 7deg;
-  filter: drop-shadow(0 30px 40px var(--stage-shadow));
+}
+/* Hero phones: a faint lavender edge plus a layered shadow (tight contact,
+   mid lift, wide ambient) so each phone lifts off the dark stage and off the
+   phone behind it. */
+.sh-hero__art .sh-shot {
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb, var(--text-on-stage-subtle) 55%, transparent))
+    drop-shadow(0 4px 8px color-mix(in srgb, var(--brand-black) 55%, transparent))
+    drop-shadow(0 28px 40px color-mix(in srgb, var(--brand-black) 60%, transparent))
+    drop-shadow(0 64px 96px color-mix(in srgb, var(--brand-black) 55%, transparent));
 }
 .sh-hero__earned { inset-inline-start: -30px; inset-block-start: 110px; padding: 14px 16px; gap: 12px; }
 .sh-hero__earned-icon {
