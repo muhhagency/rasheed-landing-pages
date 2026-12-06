@@ -46,7 +46,7 @@ export const SH_CAPTURE = {
     title: "Tap it",
     body: <>Powered by <TapCeipt /> technology, your receipts are healthy, digital, and accessible with a single tap.</>,
     // Rendered from the TapCeipt 3D model (TapCeipt_master.blend) on a generated café counter.
-    image: { src: "/v2/tap-card-3d.webp", width: 1600, height: 1067, alt: "A phone showing a Rasheed Store receipt held up to the TapCeipt device on a café counter" },
+    image: { src: "/v2/tap-card-3d.webp", width: 1800, height: 900, alt: "A phone showing a Rasheed Store receipt held up to the TapCeipt device, which reads Tap for receipt, on a café counter" },
   },
   ways: [
     { icon: "pencil", title: "Write it", body: "Type it in. It takes a few seconds." },
