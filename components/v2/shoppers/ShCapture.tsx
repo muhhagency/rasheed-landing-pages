@@ -12,7 +12,6 @@ export function ShCapture({ content: c }: { content: typeof SH_CAPTURE }) {
         <div className="sh-capture__feature">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="sh-capture__img" src={c.feature.image.src} width={c.feature.image.width} height={c.feature.image.height} alt={c.feature.image.alt} loading="lazy" />
-          <div className="sh-capture__fade" />
           <div className="sh-capture__copy">
             <span className="sh-pill">{c.feature.tag}</span>
             <h3 className="sh-capture__title">{c.feature.title}</h3>

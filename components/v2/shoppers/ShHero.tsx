@@ -2,13 +2,12 @@ import type { SH_HERO } from "@/content/v2/shoppers";
 import { Badge } from "@/components/v2/ui/Badge";
 import { Button } from "@/components/v2/ui/Button";
 import { Icon } from "@/components/v2/ui/Icon";
-import { PhoneFrame } from "./PhoneFrame";
-import { CelebrationScene, type CelebrationLocale } from "./CelebrationScene";
+import type { CelebrationLocale } from "./CelebrationScene";
 
 // Hero: headline on the left, a 640x760 phone composition on the right
 // (scaled as one piece to fit narrower screens): Statistics, a receipt's
-// details, and a receipt front that flips to its reward.
-export function ShHero({ content: c, locale = "en" }: { content: typeof SH_HERO; locale?: CelebrationLocale }) {
+// Home, and a TapCeipt receipt's front (a still screen, no flip).
+export function ShHero({ content: c }: { content: typeof SH_HERO; locale?: CelebrationLocale }) {
   return (
     <section className="sh-hero" aria-labelledby="sh-hero-title">
       <div className="v2-container sh-hero__inner">
@@ -27,12 +26,11 @@ export function ShHero({ content: c, locale = "en" }: { content: typeof SH_HERO;
       <div className="sh-art sh-hero__art" role="img" aria-label={c.art.label}>
         <div className="sh-art__stage">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sh-shot sh-hero__ph1" src={c.art.details} width={616} height={1256} alt="" />
+          <img className="sh-shot sh-hero__ph1" src={c.art.stats} width={616} height={1256} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sh-shot sh-hero__ph2" src={c.art.stats} width={616} height={1256} alt="" />
-          <PhoneFrame className="sh-hero__ph3">
-            <CelebrationScene locale={locale} />
-          </PhoneFrame>
+          <img className="sh-shot sh-hero__ph2" src={c.art.home} width={616} height={1256} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sh-shot sh-hero__ph3" src={c.art.front} width={616} height={1256} alt="" />
           <div className="sh-card v2-float sh-hero__earned">
             <span className="sh-hero__earned-icon"><Icon name="leaf" /></span>
             <span>

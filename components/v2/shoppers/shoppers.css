@@ -154,54 +154,52 @@
   .sh-hero__art { inline-size: calc(100% - 40px); }
 }
 
-/* ---------- Capture ---------- */
-.sh-capture__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--spacing-lg); margin-block-start: 56px; }
+/* ---------- Capture: the Tap it feature card beside one list of the other methods ---------- */
+.sh-capture__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--spacing-lg); margin-block-start: 56px; align-items: stretch; }
 .sh-capture__feature {
-  position: relative;
-  min-block-size: 440px;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--brand-royalpurple-700);
-  border: 1px solid var(--stage-accent-line);
+  display: flex; flex-direction: column;
+  border-radius: var(--radius-card-lg); overflow: hidden;
+  background: var(--stage-raised); border: 1px solid var(--stage-line);
 }
-.sh-capture__img {
-  position: absolute; inset-block: 0; inset-inline-end: 0;
-  inline-size: 64%; block-size: 100%; max-inline-size: none;
-  object-fit: cover; object-position: 78% 50%;
-}
-.sh-capture__fade {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, var(--brand-royalpurple-700) 36%, color-mix(in srgb, var(--brand-royalpurple-700) 50%, transparent) 50%, transparent 66%);
-}
-.sh-capture__copy { position: relative; padding: 40px; max-inline-size: 330px; }
+.sh-capture__img { display: block; inline-size: 100%; block-size: 250px; max-inline-size: none; object-fit: cover; object-position: 70% 50%; }
+.sh-capture__copy { padding: 28px 32px 32px; }
+/* "No internet": a small outline tag, quieter than the card title */
 .sh-pill {
-  display: inline-block; padding: 6px 12px; border-radius: var(--radius-pill);
-  background: var(--stage-accent); color: var(--stage-deep);
-  font-size: 12px; font-weight: var(--font-weight-semibold);
+  display: inline-flex; align-items: center; padding: 5px 10px; border-radius: var(--radius-pill);
+  background: var(--stage-accent-soft); border: 1px solid var(--stage-accent-line); color: var(--stage-accent);
+  font-size: 12px; line-height: 1; font-weight: var(--font-weight-semibold);
 }
-.sh-capture__title { margin: 20px 0 0 0; font-size: 32px; line-height: 1.1; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-headings); }
-.sh-capture__body { margin: 14px 0 0 0; font-size: 17px; line-height: 1.5; color: var(--stage-ink-84); }
-.sh-capture__ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); }
-.sh-way { box-sizing: border-box; padding: var(--spacing-lg); border-radius: 18px; background: var(--stage-fill); }
+.sh-capture__title { margin: 14px 0 0 0; font-size: 34px; line-height: 1.1; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--text-headings); }
+.sh-capture__body { margin: 12px 0 0 0; font-size: 17px; line-height: 1.5; color: var(--stage-ink-84); }
+.sh-capture__ways {
+  list-style: none; margin: 0; padding: 8px 28px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-radius: var(--radius-card-lg); background: var(--stage-raised); border: 1px solid var(--stage-line);
+}
+.sh-way {
+  display: grid; grid-template-columns: 52px 1fr; column-gap: 18px; align-items: center;
+  padding-block: 22px; border-block-end: 1px solid var(--stage-line);
+}
+.sh-way:last-child { border-block-end: 0; }
 .sh-way__icon {
-  display: flex; align-items: center; justify-content: center;
-  inline-size: 44px; block-size: 44px; border-radius: 12px;
-  background: color-mix(in srgb, var(--stage-accent) 12%, transparent); color: var(--stage-accent);
+  grid-row: span 2; display: flex; align-items: center; justify-content: center;
+  inline-size: 52px; block-size: 52px; border-radius: 50%;
+  background: var(--stage-accent); color: var(--surface-pocket);
 }
-.sh-way__icon svg { inline-size: 22px; block-size: 22px; }
-.sh-way__title { margin: 16px 0 0 0; font-size: 18px; font-weight: var(--font-weight-semibold); color: var(--text-headings); }
-.sh-way__body { margin: 6px 0 0 0; font-size: 15px; line-height: 1.5; color: var(--stage-ink-72); }
+.sh-way__icon svg { inline-size: 24px; block-size: 24px; }
+.sh-way__title { margin: 0; align-self: end; font-size: 19px; font-weight: var(--font-weight-semibold); color: var(--text-headings); }
+.sh-way__body { margin: 4px 0 0 0; align-self: start; font-size: 15px; line-height: 1.5; color: var(--stage-ink-72); }
 @media (max-width: 900px) {
   .sh-capture__grid { grid-template-columns: 1fr; margin-block-start: 40px; }
-  .sh-capture__feature { min-block-size: 0; }
-  .sh-capture__img { position: relative; inset: auto; display: block; inline-size: 100%; block-size: 240px; object-position: 70% 50%; }
-  .sh-capture__fade { display: none; }
-  .sh-capture__copy { padding: 28px; max-inline-size: none; }
-  .sh-capture__title { margin-block-start: 16px; font-size: 28px; }
+  .sh-capture__img { block-size: 220px; }
+  .sh-capture__copy { padding: 24px; }
+  .sh-capture__title { font-size: 30px; }
 }
 @media (max-width: 600px) {
-  .sh-capture__ways { gap: var(--spacing-sm); }
-  .sh-way { padding: 18px; }
+  .sh-capture__ways { padding: 4px 20px; }
+  .sh-way { padding-block: 18px; column-gap: 14px; grid-template-columns: 44px 1fr; }
+  .sh-way__icon { inline-size: 44px; block-size: 44px; }
+  .sh-way__icon svg { inline-size: 20px; block-size: 20px; }
 }
 
 /* ---------- The flip ---------- */
@@ -294,6 +292,12 @@
 
 /* ---------- Pockets and Budgets (ShPhoneSplit) ---------- */
 .sh-split__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
+/* Two phones (Smart budgets): the budget behind, its Slices in front */
+.sh-split__back { inset-inline-start: 40px; inset-block-start: 70px; inline-size: 280px; rotate: -5deg; }
+.sh-split__front {
+  inset-inline-start: 290px; inset-block-start: 30px; inline-size: 290px; rotate: 4deg;
+  filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
+}
 
 /* ---------- Statistics ---------- */
 .sh-stats { padding-block-end: 72px; }
@@ -578,7 +582,6 @@
   [dir="rtl"] .sh-hero__art { inset: auto; }
 }
 /* Capture: the photo sits at inline-end (left), so the fade runs the other way. */
-[dir="rtl"] .sh-capture__fade { transform: scaleX(-1); }
 
 /* Chips inside the ltr artwork: Arabic text runs rtl, icon on the reading side. */
 [dir="rtl"] .sh-art .sh-card { flex-direction: row-reverse; text-align: end; }
