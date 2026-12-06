@@ -28,10 +28,10 @@ export const SH_HERO = {
   // Back to front: Statistics, Home, then a TapCeipt receipt's front (still).
   art: {
     stats: "/v2/ph-scr-stats.webp",
-    home: "/v2/ph-scr-home.webp",
+    home: "/v2/ph-scr-home-v2.webp",
     front: "/v2/front-barcode.webp",
     label:
-      "The Rasheed app: the Statistics screen with total expenses, budget and a monthly comparison, the home screen with Pockets and recent expenses, and the front of a Rasheed Store receipt with its items, total and barcode",
+      "The Rasheed app: the Statistics screen with total expenses, budget and a monthly comparison, the home screen with 9,318 left to spend this month above the All pockets card, and the front of a Rasheed Store receipt with its items, total and barcode",
   },
   earned: { kicker: "You earned", value: "+10 Green Points" },
   saved: { title: "Expense saved", sub: "Corner Café · Coffee" },
