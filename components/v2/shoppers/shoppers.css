@@ -170,7 +170,7 @@
   border-radius: var(--radius-card-lg); overflow: hidden;
   background: var(--stage-raised); border: 1px solid var(--stage-line);
 }
-.sh-capture__img { display: block; inline-size: 100%; block-size: 250px; max-inline-size: none; object-fit: cover; object-position: 70% 50%; }
+.sh-capture__img { display: block; inline-size: 100%; block-size: 310px; max-inline-size: none; object-fit: cover; object-position: 60% 42%; }
 .sh-capture__copy { padding: 28px 32px 32px; }
 /* "No internet": a small outline tag, quieter than the card title */
 .sh-pill {
