@@ -38,7 +38,7 @@ export const HUB = {
   lead: <>Rasheed now features <TapCeipt /> contactless technology. Tap your phone on a <TapCeipt /> device at checkout and your receipt goes straight into Rasheed, even offline. Logging your expenses has never been easier.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
-    { label: "For you", href: "/app", variant: "primary", icon: "arrowRight" },
+    { label: "For shoppers", href: "/app", variant: "primary", icon: "arrowRight" },
     { label: "For retailers", href: "/for-retailers", variant: "ghost", icon: "arrowRight" },
     { label: "For corporates", href: "/for-corporates", variant: "ghost", icon: "arrowRight" },
   ] as HubCta[],

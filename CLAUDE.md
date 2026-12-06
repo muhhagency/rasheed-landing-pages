@@ -15,7 +15,7 @@ The current design is **Redesign 2026**: dark "stage" surfaces, ported from the 
 
 | Route | Page | Primary CTA |
 |---|---|---|
-| `/` | Hub: the video in a rounded panel beside the hero text (`HUB_LAYOUT` in the page switches back to full-screen), routes to the three audiences | For you, For retailers, For corporates |
+| `/` | Hub: the video in a rounded panel beside the hero text (`HUB_LAYOUT` in the page switches back to full-screen), routes to the three audiences | For shoppers, For retailers, For corporates |
 | `/app` | Shoppers | Get the app |
 | `/for-retailers` | Retailers | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/for-corporates` | Corporates | Book a demo (header shows this only), Get a quote, WhatsApp, call |
