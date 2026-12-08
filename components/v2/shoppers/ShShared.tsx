@@ -3,8 +3,9 @@ import { Badge } from "@/components/v2/ui/Badge";
 import { Checks } from "@/components/v2/ui/Checks";
 import { Icon } from "@/components/v2/ui/Icon";
 import { Section } from "@/components/v2/ui/Section";
+import { ShPhones } from "./ShPhones";
 
-// Shared Pocket: the family Pocket. Art first so the sides alternate between
+// Shared Pocket: the family Pocket, its invite behind. Art first so the sides alternate between
 // Pockets (art on the end side) and Plan budgets.
 export function ShShared({ content: c }: { content: typeof SH_SHARED }) {
   return (
@@ -13,8 +14,7 @@ export function ShShared({ content: c }: { content: typeof SH_SHARED }) {
         <div className="sh-art sh-art--phones">
           <div className="sh-art__stage">
             <div className="sh-glow sh-glow--violet" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="sh-shot sh-shared__phone" src={c.phone.src} width={616} height={1256} alt={c.phone.alt} loading="lazy" />
+            <ShPhones shots={c.phones} />
             <div className="sh-card sh-shared__chip" aria-hidden="true">
               <span className="sh-tick"><Icon name="pie" /></span>
               <span>

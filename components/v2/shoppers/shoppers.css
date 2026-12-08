@@ -212,9 +212,16 @@
 }
 
 /* ---------- The flip ---------- */
-.sh-flip__head { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+.sh-flip__head { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; }
 .sh-flip__head .v2-h2 { max-inline-size: 640px; }
-.sh-flip__lead { margin: 0; max-inline-size: 480px; font-size: 18px; line-height: 1.55; color: var(--stage-ink-72); }
+.sh-flip__lead { margin: 20px 0 0 0; max-inline-size: 520px; font-size: 18px; line-height: 1.55; color: var(--stage-ink-72); }
+/* The app's flip in a phone: three screens stacked; at rest only the reward shows. */
+.sh-flip__phone {
+  position: relative; inline-size: 300px; aspect-ratio: 616 / 1256; margin-inline-end: 40px;
+  filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
+}
+.sh-flip__phone img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
+.sh-flip__phone img:last-child { opacity: 1; }
 .sh-flip__grid { list-style: none; margin: 56px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .sh-flipcard { box-sizing: border-box; padding: 28px; border-radius: var(--radius-card-lg); }
 .sh-flipcard--points { margin-block-start: 60px; background: color-mix(in srgb, var(--brand-royalpurple-500) 45%, transparent); border: 1px solid var(--stage-line); }
@@ -232,8 +239,9 @@
   .sh-flipcard { margin-block-start: 0; }
 }
 @media (max-width: 900px) {
-  .sh-flip__head { grid-template-columns: 1fr; gap: 20px; }
+  .sh-flip__head { grid-template-columns: 1fr; gap: 32px; }
   .sh-flip__lead { font-size: 17px; }
+  .sh-flip__phone { inline-size: 240px; margin-inline: auto; }
   .sh-flip__grid { margin-block-start: 40px; }
 }
 @media (max-width: 600px) {
@@ -293,23 +301,25 @@
   filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
 }
 
-/* ---------- Shared Pocket: the family Pocket ---------- */
-.sh-shared__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; rotate: -3deg; }
-.sh-shared__chip { inset-inline-start: 40px; inset-block-start: 452px; }
-
-/* ---------- Pockets and Budgets (ShPhoneSplit) ---------- */
-.sh-split__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
-/* Two phones (Smart budgets): the budget behind, its Slices in front */
-.sh-split__back { inset-inline-start: 40px; inset-block-start: 70px; inline-size: 280px; rotate: -5deg; }
-.sh-split__front {
-  inset-inline-start: 290px; inset-block-start: 30px; inline-size: 290px; rotate: 4deg;
+/* ---------- Phone groups (ShPhones): Pockets, Shared Pocket, Plan budgets, Statistics ---------- */
+/* One phone */
+.sh-ph--solo { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
+/* Two phones: one behind, the front one tilted the other way */
+.sh-ph--back { inset-inline-start: 40px; inset-block-start: 70px; inline-size: 280px; rotate: -5deg; }
+.sh-ph--front { inset-inline-start: 290px; inset-block-start: 30px; inline-size: 290px; rotate: 4deg; }
+/* Three phones: two fanned out behind a centred front one */
+.sh-ph--left { inset-inline-start: 0; inset-block-start: 96px; inline-size: 250px; rotate: -7deg; }
+.sh-ph--right { inset-inline-start: 350px; inset-block-start: 96px; inline-size: 250px; rotate: 7deg; }
+.sh-ph--center { inset-inline-start: 155px; inset-block-start: 16px; inline-size: 290px; }
+.sh-ph--front, .sh-ph--center {
   filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
 }
 
+/* ---------- Shared Pocket ---------- */
+.sh-shared__chip { inset-inline-start: 0; inset-block-start: 470px; }
+
 /* ---------- Statistics ---------- */
 .sh-stats { padding-block-end: 72px; }
-.sh-stats__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
-.sh-stats__chip { inset-inline-start: 50px; inset-block-start: 420px; }
 .sh-stat { display: block; padding: 14px 16px; }
 .sh-stat .sh-card__sub { margin: 0; }
 .sh-stat__value { display: block; margin-block-start: 2px; font-size: 22px; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; }
@@ -662,7 +672,17 @@
     /* Phones slide in and settle; in two-phone pairs the back one fans out
        from behind the front one */
     .sh-art:not(.sh-hero__art) .sh-shot { animation: sh-phone-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .sh-spending__home, .sh-split__back { --px: 90px; }
+    .sh-spending__home, .sh-ph--back, .sh-ph--left { --px: 90px; }
+
+    /* The flip phone plays ready, flipping, reward as it scrolls into view */
+    .sh-flip__phone img, .sh-flip__phone img:last-child {
+      opacity: 0; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: view(); animation-range-start: entry 30%; animation-range-end: exit 0%;
+    }
+    .sh-flip__phone img:first-child { opacity: 1; }
+    .sh-flip__phone img:nth-child(1) { animation-name: sh-flip-1; }
+    .sh-flip__phone img:nth-child(2) { animation-name: sh-flip-2; }
+    .sh-flip__phone img:nth-child(3) { animation-name: sh-flip-3; }
     .sh-art:not(.sh-hero__art) .sh-card { animation: sh-reveal linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
   }
 
@@ -708,3 +728,10 @@
 @keyframes sh-reveal { from { opacity: 0; translate: 0 32px; } }
 @keyframes sh-icon-pop { from { scale: .4; opacity: 0; } }
 @keyframes sh-phone-in { from { opacity: 0; translate: var(--px, 0) 60px; } }
+
+/* Flip phone sequence (scroll-linked, used in the MOTION block above) */
+/* Range: from 30% into view until the phone starts to leave. The reward
+   lands by 70% and holds. */
+@keyframes sh-flip-1 { 0%, 22% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes sh-flip-2 { 0%, 22% { opacity: 0; scale: 1; } 30% { opacity: 1; scale: 1; } 45% { scale: .97; } 56% { opacity: 1; scale: 1; } 64%, 100% { opacity: 0; } }
+@keyframes sh-flip-3 { 0%, 56% { opacity: 0; scale: .96; } 68%, 100% { opacity: 1; scale: 1; } }
