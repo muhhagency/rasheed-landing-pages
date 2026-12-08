@@ -68,11 +68,11 @@ export const SH_FLIP = {
   badge: { icon: "flip" as IconName, label: "Flip and win" },
   title: "Flip your receipt. Win something every time.",
   lead: <>Every <TapCeipt /> receipt has a back. Flip it to see your reward. There is always something, and sometimes it is big.</>,
-  // v2 app screens, played in order as the section scrolls into view (Website
-  // Comments V 1.0, item 27). The last one is the resting state.
+  // Original app screens, played in order as the section scrolls into view
+  // (Website Comments V 1.0, item 27). The last one is the resting state.
   phone: {
-    label: "The receipt flip in the Rasheed app: a Rasheed Store receipt saved to Essentials with Flip to reveal, the receipt flipping over, then the reward: +10 Green Points",
-    shots: ["/v2/ph-scr-flip-ready.webp", "/v2/ph-scr-flip-flipping.webp", "/v2/ph-scr-flip-points.webp"],
+    label: "The receipt flip in the Rasheed app: tap your phone on the TapCeipt, the Rasheed Store receipt arrives with Flip to see what you got, then its back: +10 Green Points and 12 Rasheed Store points",
+    shots: ["/v2/ph-scr-flip-ready.webp", "/v2/ph-scr-flip-receipt.webp", "/v2/ph-scr-flip-points.webp"],
   },
   cards: [
     { kind: "points", kicker: "Every receipt", title: "Green Points", body: "Get points on every receipt. They go straight to your balance." },
@@ -126,10 +126,11 @@ export const SH_SHARED = {
     "Every expense shows up in one place, for everyone",
     "Add your kids so they learn to plan and spend well",
   ],
-  // v2 app screens (front first), made brand-neutral from the Figma file.
+  // Original app screens (front first): the family Pocket, and joining a
+  // shared Pocket by its QR code behind it.
   phones: [
-    { src: "/v2/ph-scr-shared-v2.webp", alt: "A Shared Pocket called Family in the Rasheed app: 2,480 spent with 2,520 left this month, and its members: you as owner, your partner as admin, an older kid and a younger kid who is invited" },
-    { src: "/v2/ph-scr-invite.webp", alt: "Inviting people to the Family Pocket in Rasheed with a QR code, a 7-day invite code and Share link and Copy code buttons" },
+    { src: "/v2/ph-scr-shared.webp", alt: "A Shared Pocket called Family in the Rasheed app: a monthly budget of 5,000 with 2,480 spent, and its 4 members: you as owner, your partner as admin, and two kids, each with what they spent" },
+    { src: "/v2/ph-scr-join.webp", alt: "Joining a shared Pocket in Rasheed by scanning its QR code" },
   ],
   chip: { title: "2,480 of 5,000", sub: "Spent together this month" },
 };
@@ -140,11 +141,12 @@ export const SH_POCKETS = {
   badge: { icon: "wallet" as IconName, label: "Organize Pockets" },
   title: "A Pocket for every purpose.",
   lead: "Keep your expenses apart. Make Pockets for home, work and one just for you, each with its own budget.",
-  // v2 app screens (front first): the Pockets list, then two Pockets' home views.
+  // Original app screens (front first): the Pockets list, then the home view
+  // of a personal Pocket and of a work (Business) Pocket.
   phones: [
-    { src: "/v2/ph-scr-pockets.webp", alt: "The Pockets screen in Rasheed: three Pockets called Essentials, Family and Work, each with what was spent, what is left and its monthly cycle" },
-    { src: "/v2/ph-scr-home-essentials.webp", alt: "Rasheed home for the Essentials Pocket: 3,038 left, the Essentials card and recent expenses" },
-    { src: "/v2/ph-scr-home-work.webp", alt: "Rasheed home for the Work Pocket: 3,760 left, the Work card and recent expenses" },
+    { src: "/v2/ph-scr-pockets.webp", alt: "The Pockets screen in Rasheed: three Pockets called Essentials, Family and Car, each with what was spent, what is left and its monthly cycle" },
+    { src: "/v2/ph-scr-home-essentials.webp", alt: "Rasheed home for the Essentials Pocket: 1,962 spent with 3,038 left, the add expense buttons and recent expenses" },
+    { src: "/v2/ph-scr-home-work.webp", alt: "Rasheed home for a work Pocket called Sales team: 1,962 spent with 3,038 left, and recent work expenses" },
   ],
 };
 
@@ -153,10 +155,10 @@ export const SH_BUDGET = {
   badge: { icon: "sliders" as IconName, label: "Plan budgets" },
   title: "Plan your month before you spend it.",
   lead: "Set a budget for each Pocket and split it into Slices for groceries, bills or fuel. Choose its cycle, and always see how much is left.",
-  // v2 app screens (front first): Slices, then the Pocket's budget alerts.
+  // Original app screens (front first): the budget's Slices, then the budget.
   phones: [
-    { src: "/v2/ph-scr-slices-v2.webp", alt: "Splitting a 5,000 budget into Slices in Rasheed: Groceries 1,500 and Coffee 500, with 3,000 left to share out" },
-    { src: "/v2/ph-scr-alerts.webp", alt: "Budget alerts for the Essentials Pocket in Rasheed, switched on at 50, 80 and 100 percent of 5,000" },
+    { src: "/v2/ph-scr-slices.webp", alt: "The budget's Slices in Rasheed: 3,000 of 5,000 sliced into Groceries 1,000, Bills 900, Fuel 600 and Dining 500, with 2,000 left to slice" },
+    { src: "/v2/ph-scr-budget.webp", alt: "Setting a Pocket budget in Rasheed: a limit of 5,000, a cycle of weekly, monthly or yearly, and Slices with 1,500 of the 5,000 already sliced" },
   ],
 };
 
@@ -170,11 +172,13 @@ export const SH_STATS = {
     "Compare this month with last month",
     "Know how much of your budget is left",
   ],
-  // v2 app screens (front first): the month overview, then where it went.
+  // Original app screens (front first): Statistics, then more of the same
+  // dashboard (top stores, payment methods and member spending).
   phones: [
-    { src: "/v2/ph-scr-stats-v2.webp", alt: "Rasheed Stats for the Essentials Pocket: 4,210 spent in October, top store, top slice, daily average and a chart comparing October with September" },
-    { src: "/v2/ph-scr-stats-slices.webp", alt: "Where it went in Rasheed: a ring chart of 4,210 by Groceries, Restaurants, Transport and Other, with Groceries 232 left and Restaurants 210 over" },
+    { src: "/v2/ph-scr-stats.webp", alt: "Rasheed Statistics: total expenses, top store and category, budget and a monthly comparison chart" },
+    { src: "/v2/ph-scr-dashboard.webp", alt: "More of Rasheed Statistics: top stores, spending by payment method and what each family member spent" },
   ],
+  chip: { kicker: "This month", value: "12% less", tag: "vs last month" },
 };
 
 export const SH_VOICES = {

@@ -12,6 +12,11 @@ export function ShStats({ content: c }: { content: typeof SH_STATS }) {
           <div className="sh-art__stage">
             <div className="sh-glow sh-glow--green" />
             <ShPhones shots={c.phones} />
+            <div className="sh-card sh-stat sh-stats__chip">
+              <span className="sh-card__sub">{c.chip.kicker}</span>
+              <span className="sh-stat__value">{c.chip.value}</span>
+              <span className="sh-stat__tag">{c.chip.tag}</span>
+            </div>
           </div>
         </div>
         <div>
