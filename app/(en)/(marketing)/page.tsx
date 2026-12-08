@@ -5,7 +5,7 @@ import { HubPanel } from "@/components/v2/hub/HubPanel";
 import { HubHeader } from "@/components/v2/hub/HubHeader";
 import { HubHero } from "@/components/v2/hub/HubHero";
 import { HubStats } from "@/components/v2/hub/HubStats";
-import { HubFooter } from "@/components/v2/hub/HubFooter";
+import { SiteFooter } from "@/components/v2/layout/SiteFooter";
 import { HUB, HUB_TITLE, HUB_DESCRIPTION } from "@/content/v2/hub";
 
 export const metadata: Metadata = {
@@ -17,14 +17,13 @@ export const metadata: Metadata = {
 
 // Hub layout. "fullscreen": the video fills the screen behind the text.
 // "panel" (chosen by the owner, Dec 2026): the video sits in a rounded panel beside the text.
-const HUB_LAYOUT: "fullscreen" | "panel" = "panel";
+const HUB_LAYOUT: "fullscreen" | "panel" = "fullscreen";
 
 // Hub (`/`): one full-viewport hero that routes to the three audiences.
 // It renders its own minimal shell (no PageShell).
 export default function HubPage() {
   const hero = (
     <HubHero
-      news={HUB.news}
       badge={HUB.badge}
       headline={HUB.headline}
       lead={HUB.lead}
@@ -45,7 +44,7 @@ export default function HubPage() {
           </div>
         )}
         <HubStats label={HUB.statsLabel} items={HUB.stats} />
-        <HubFooter copyright={HUB.footer.copyright} navLabel={HUB.footer.navLabel} links={HUB.footer.links} />
+        <SiteFooter />
       </div>
     </div>
   );
