@@ -28,9 +28,10 @@ export const UI = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     lang: "Language",
-    // The one footer on every page: logo and slogan, then the slim row from the hub.
+    // The one footer on every page: a single row with logo and slogan, links,
+    // copyright and socials. Slogan from Website Comments V 1.0.
     footer: {
-      tag: "One tap. Every receipt.",
+      tag: "For more value, less waste.",
       navLabel: "Footer",
       support: "Support",
       privacy: "Privacy",

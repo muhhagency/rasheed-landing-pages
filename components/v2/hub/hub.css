@@ -106,20 +106,18 @@
 }
 
 /* ---------- Stats ---------- */
-/* Each number sits in a v2 stat card on the stage */
-.hub-stats .v2-stats { border-block-start: 0; padding-block: 0 var(--spacing-lg); gap: var(--spacing-sm); }
-.hub-stats .v2-stats > div {
-  padding: 16px 20px; border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--stage-deep) 55%, transparent);
-  border: 1px solid var(--stage-line);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.hub-stats .v2-stats__num { font-size: clamp(26px, 2.4vw, 36px); }
+/* Owner pick (Dec 2026): no cards. The numbers sit on the stage with thin
+   dividers between them. */
+.hub-stats .v2-stats { border-block-start: 0; padding-block: 0 var(--spacing-lg); gap: 0; }
+.hub-stats .v2-stats > div { padding-block: var(--spacing-2xs); padding-inline: var(--spacing-xl); border-inline-start: 1px solid var(--stage-line); }
+.hub-stats .v2-stats > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.hub-stats .v2-stats__num { font-size: clamp(28px, 2.6vw, 40px); }
 .hub-stats .v2-stats__label { color: color-mix(in srgb, var(--brand-white) 76%, transparent); }
 
 /* ---------- Footer ---------- */
-/* The shared SiteFooter, without its band: it sits inside the hub frame. */
-.hub .v2-footer { background: none; border: 0; padding: 0; margin-block-start: var(--spacing-md); }
+/* The shared SiteFooter, without its band: it sits inside the hub frame,
+   under a thin line. */
+.hub .v2-footer { background: none; border: 0; border-block-start: 1px solid var(--stage-line); padding: var(--spacing-md) 0 0; margin-block-start: var(--spacing-md); }
 .hub .v2-footer .v2-container { max-inline-size: none; padding-inline: 0; }
 
 /* ---------- Mobile (Mobile canvas, 390) ---------- */
@@ -151,7 +149,9 @@
   .hub-ctas .v2-btn--ghost svg { display: none; }
 
 
-  .hub-stats .v2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-md); row-gap: 14px; padding-block: 18px 0; }
+  .hub-stats .v2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--spacing-md); padding-block: 18px 0; }
+  .hub-stats .v2-stats > div { padding-inline: var(--spacing-md); }
+  .hub-stats .v2-stats > div:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
   .hub-stats .v2-stats__num { font-size: 26px; }
   .hub-stats .v2-stats__label { margin-block-start: var(--spacing-2xs); font-size: 12px; }
 
