@@ -4,7 +4,7 @@ import { HubMedia } from "@/components/v2/hub/HubMedia";
 import { HubHeader } from "@/components/v2/hub/HubHeader";
 import { HubHero } from "@/components/v2/hub/HubHero";
 import { HubStats } from "@/components/v2/hub/HubStats";
-import { HubFooter } from "@/components/v2/hub/HubFooter";
+import { SiteFooter } from "@/components/v2/layout/SiteFooter";
 import { HUB, HUB_TITLE, HUB_DESCRIPTION } from "@/content/v2/ar/hub";
 
 export const metadata: Metadata = {
@@ -24,7 +24,6 @@ export default function HubPage() {
       <div className="hub-frame">
         <HubHeader logoAlt={HUB.logoAlt} locale="ar" pauseLabel={HUB.pauseLabel} playLabel={HUB.playLabel} />
         <HubHero
-          news={HUB.news}
           badge={HUB.badge}
           headline={HUB.headline}
           lead={HUB.lead}
@@ -33,7 +32,7 @@ export default function HubPage() {
           ctas={HUB.ctas}
         />
         <HubStats label={HUB.statsLabel} items={HUB.stats} />
-        <HubFooter locale="ar" copyright={HUB.footer.copyright} navLabel={HUB.footer.navLabel} links={HUB.footer.links} />
+        <SiteFooter locale="ar" />
       </div>
     </div>
   );

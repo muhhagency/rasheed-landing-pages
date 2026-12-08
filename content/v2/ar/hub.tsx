@@ -1,6 +1,5 @@
 import type { IconName } from "@/components/v2/ui/Icon";
 import { TapCeipt } from "@/components/ui/TapCeipt";
-import { CONTACT } from "@/components/v2/layout/contact";
 import type { HubCta } from "../hub";
 
 // Arabic hub (`/ar`) content. Same names and shapes as content/v2/hub.tsx.
@@ -17,16 +16,10 @@ export const HUB_DESCRIPTION =
 
 export const HUB = {
   logoAlt: "رشيد",
-  // Hub video control (header) and footer nav names, for assistive tech.
+  // Hub video control names, for assistive tech.
   pauseLabel: "إيقاف فيديو الخلفية",
   playLabel: "تشغيل فيديو الخلفية",
   heroAlt: "عميل ينقر بجواله على جهاز TapCeipt عند الكاشير في مقهى",
-  news: {
-    href: "/ar/news",
-    tag: "جديد",
-    desktop: <><TapCeipt /> يرسل الآن إيصال PDF إلى كل جوال</>,
-    mobile: "إيصالات PDF لكل جوال",
-  },
   badge: "الإيصال بلا ورق",
   headline: {
     label: "نقرة واحدة. كل إيصالاتك.",
@@ -57,17 +50,4 @@ export const HUB = {
     },
     { value: "[00K kg]", label: "ورق إيصالات تم توفيره", accent: true },
   ],
-  footer: {
-    copyright: "© رشيد 2026",
-    navLabel: "تذييل الصفحة",
-    // mobileHidden: links the Mobile canvas leaves out of its slim footer.
-    // Privacy and Terms have no Arabic page yet, so they keep the shared paths.
-    links: [
-      { label: "الأخبار", href: "/ar/news" },
-      { label: "الدعم", href: `mailto:${CONTACT.infoEmail}?subject=Support`, mobileHidden: true },
-      { label: "الخصوصية", href: "/privacy" },
-      { label: "الشروط", href: "/terms" },
-      { label: CONTACT.infoEmail, href: `mailto:${CONTACT.infoEmail}`, mobileHidden: true },
-    ],
-  },
 };

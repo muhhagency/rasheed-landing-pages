@@ -27,16 +27,16 @@
 .hub-media__scrim {
   position: absolute; inset: 0;
   background:
-    /* Design System v2 stage gradient (primary 800 to 600 to 500), fading
-       out over the photo */
+    /* v2 stage purple, dark behind the text column (inline start) and the
+       stats and footer (block end), fading out over the video */
     linear-gradient(90deg,
-      color-mix(in srgb, var(--primary-800) 92%, transparent) 0%,
-      color-mix(in srgb, var(--primary-600) 72%, transparent) 34%,
-      color-mix(in srgb, var(--primary-default) 0%, transparent) 64%),
+      color-mix(in srgb, var(--stage-deep) 96%, transparent) 0%,
+      color-mix(in srgb, var(--stage-deep) 84%, transparent) 36%,
+      color-mix(in srgb, var(--stage-deep) 0%, transparent) 70%),
     linear-gradient(0deg,
-      color-mix(in srgb, var(--primary-800) 88%, transparent) 0%,
-      color-mix(in srgb, var(--primary-600) 45%, transparent) 18%,
-      color-mix(in srgb, var(--primary-default) 0%, transparent) 32%);
+      color-mix(in srgb, var(--stage-deep) 97%, transparent) 0%,
+      color-mix(in srgb, var(--stage-deep) 80%, transparent) 24%,
+      color-mix(in srgb, var(--stage-deep) 0%, transparent) 46%);
 }
 /* The scrim follows reading direction: in RTL the text sits on the other side. */
 [dir="rtl"] .hub-media__scrim { transform: scaleX(-1); }
@@ -79,27 +79,7 @@
   padding-block: var(--spacing-xl);
 }
 
-.hub-pill {
-  display: flex; inline-size: fit-content; max-inline-size: 100%; box-sizing: border-box;
-  align-items: center; gap: 10px;
-  margin-block-end: -12px;
-  padding-block: 6px; padding-inline: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--stage-deep) 55%, transparent);
-  border: 1px solid color-mix(in srgb, var(--brand-white) 22%, transparent);
-  color: var(--stage-ink); font-size: 14px; text-decoration: none;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  transition: border-color .15s ease;
-}
-.hub-pill:hover { border-color: var(--stage-accent); color: var(--stage-ink); }
-.hub-pill__tag {
-  padding-block: var(--spacing-2xs); padding-inline: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--stage-accent); color: var(--stage-deep);
-  font-size: 12px; font-weight: var(--font-weight-semibold);
-}
-.hub-pill svg { inline-size: 14px; block-size: 14px; flex-shrink: 0; }
-[dir="rtl"] .hub-pill svg, [dir="rtl"] .hub-ctas .v2-btn svg { transform: scaleX(-1); }
+[dir="rtl"] .hub-ctas .v2-btn svg { transform: scaleX(-1); }
 
 .hub-h1.v2-h1 { font-size: clamp(40px, 3.6vw, 56px); line-height: var(--line-height-title); letter-spacing: -0.035em; max-inline-size: 1000px; }
 .hub-h1__line { display: block; }
@@ -138,29 +118,9 @@
 .hub-stats .v2-stats__label { color: color-mix(in srgb, var(--brand-white) 76%, transparent); }
 
 /* ---------- Footer ---------- */
-.hub-footer__copy { white-space: nowrap; }
-.hub-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);
-  font-size: 13px; color: var(--stage-ink-72);
-}
-.hub-footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg); }
-.hub-footer__nav a { color: color-mix(in srgb, var(--brand-white) 80%, transparent); text-decoration: none; }
-.hub-footer__nav a:hover { color: var(--text-action-hover); }
-.hub-footer__socials { display: flex; align-items: center; gap: var(--spacing-xs); }
-.hub-footer__socials a {
-  inline-size: 30px; block-size: 30px; border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--brand-white) 10%, transparent);
-  color: var(--stage-ink);
-  display: flex; align-items: center; justify-content: center;
-}
-.hub-footer__socials a:hover { color: var(--stage-accent); }
-.hub-footer__socials svg { inline-size: 14px; block-size: 14px; }
-
-/* ---------- Tablet: tighten the desktop layout ---------- */
-@media (max-width: 1180px) {
-  .hub-footer { flex-wrap: wrap; }
-  .hub-footer__nav { gap: var(--spacing-md); }
-}
+/* The shared SiteFooter, without its band: it sits inside the hub frame. */
+.hub .v2-footer { background: none; border: 0; padding: 0; margin-block-start: var(--spacing-md); }
+.hub .v2-footer .v2-container { max-inline-size: none; padding-inline: 0; }
 
 /* ---------- Mobile (Mobile canvas, 390) ---------- */
 @media (max-width: 900px) {
@@ -171,7 +131,7 @@
       color-mix(in srgb, var(--stage-deep) 50%, transparent) 0%,
       color-mix(in srgb, var(--stage-deep) 5%, transparent) 16%,
       color-mix(in srgb, var(--stage-deep) 18%, transparent) 34%,
-      color-mix(in srgb, var(--stage-deep) 83%, transparent) 56%,
+      color-mix(in srgb, var(--stage-deep) 90%, transparent) 56%,
       var(--stage-deep) 72%);
   }
   [dir="rtl"] .hub-media__scrim { transform: none; }
@@ -181,9 +141,6 @@
   .hub-header__logo img { block-size: 30px; }
 
   .hub-main { justify-content: flex-end; gap: var(--spacing-md); max-inline-size: none; padding-block: var(--spacing-3xl) var(--spacing-md); }
-  .hub-pill { gap: var(--spacing-xs); padding-block: 5px; padding-inline: 5px 12px; font-size: 13px; margin-block-end: 0; }
-  .hub-pill__tag { padding-block: 3px; padding-inline: var(--spacing-xs); font-size: 11px; }
-  .hub-pill svg { inline-size: 13px; block-size: 13px; }
   .hub-h1.v2-h1 { font-size: 36px; line-height: 1.12; }
   .hub-lead { font-size: 16px; }
 
@@ -198,22 +155,8 @@
   .hub-stats .v2-stats__num { font-size: 26px; }
   .hub-stats .v2-stats__label { margin-block-start: var(--spacing-2xs); font-size: 12px; }
 
-  .hub-footer {
-    flex-wrap: nowrap;
-    margin-block-start: var(--spacing-md); padding-block-start: var(--spacing-sm);
-    border-block-start: 1px solid var(--stage-line);
-    font-size: 11px; color: color-mix(in srgb, var(--brand-white) 66%, transparent);
-    justify-content: flex-start;
-  }
-  .hub-footer__nav { gap: var(--spacing-sm); flex-wrap: nowrap; }
-  .hub-footer__socials { gap: 6px; margin-inline-start: auto; }
-  .hub-footer__socials a { inline-size: 24px; block-size: 24px; }
-  .hub-footer__socials svg { inline-size: 11px; block-size: 11px; }
 }
 
-@media (max-width: 400px) {
-  .hub-footer { flex-wrap: wrap; }
-}
 
 /* Phones: the owner-approved hero text is longer than the canvas copy, so the
    photo gets a fixed height and the text starts below its bright centre. The
@@ -227,7 +170,7 @@
       color-mix(in srgb, var(--stage-deep) 50%, transparent) 0%,
       color-mix(in srgb, var(--stage-deep) 5%, transparent) 16%,
       color-mix(in srgb, var(--stage-deep) 18%, transparent) 42%,
-      color-mix(in srgb, var(--stage-deep) 85%, transparent) 70%,
+      color-mix(in srgb, var(--stage-deep) 92%, transparent) 70%,
       var(--stage-deep) 100%);
   }
   .hub-main { justify-content: flex-start; padding-block-start: 62vw; }

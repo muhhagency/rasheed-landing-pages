@@ -12,7 +12,7 @@ export function PageShell({ page, locale = "en", children }: { page: Exclude<Pag
       <SkipLink locale={locale} />
       <SiteHeader page={page} locale={locale} />
       <main id="main">{children}</main>
-      <SiteFooter page={page} locale={locale} />
+      <SiteFooter locale={locale} />
     </div>
   );
 }
