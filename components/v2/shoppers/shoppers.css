@@ -286,18 +286,16 @@
 .sh-gifts__thumb { display: block; inline-size: 52px; block-size: 52px; border-radius: 12px; object-fit: cover; }
 .sh-gifts__delivery .sh-tick { margin-inline-start: 6px; }
 
-/* ---------- Store points and spending ---------- */
-.sh-stores__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
+/* ---------- Spending ---------- */
 .sh-spending__home { inset-inline-start: 40px; inset-block-start: 70px; inline-size: 280px; rotate: -5deg; }
 .sh-spending__details {
   inset-inline-start: 290px; inset-block-start: 30px; inline-size: 290px; rotate: 4deg;
   filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
 }
 
-/* ---------- Shared Pocket: the family Pocket in front, a Fallah settling behind ---------- */
-.sh-shared__settle { inset-inline-start: 300px; inset-block-start: 70px; inline-size: 270px; rotate: 5deg; }
-.sh-shared__phone { inset-inline-start: 50px; inset-block-start: 24px; inline-size: 300px; rotate: -3deg; }
-.sh-shared__chip { inset-inline-start: 0; inset-block-start: 452px; }
+/* ---------- Shared Pocket: the family Pocket ---------- */
+.sh-shared__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; rotate: -3deg; }
+.sh-shared__chip { inset-inline-start: 40px; inset-block-start: 452px; }
 
 /* ---------- Pockets and Budgets (ShPhoneSplit) ---------- */
 .sh-split__phone { inset-inline-start: 150px; inset-block-start: 24px; inline-size: 300px; }
@@ -664,7 +662,7 @@
     /* Phones slide in and settle; in two-phone pairs the back one fans out
        from behind the front one */
     .sh-art:not(.sh-hero__art) .sh-shot { animation: sh-phone-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .sh-spending__home, .sh-split__back, .sh-shared__settle { --px: 90px; }
+    .sh-spending__home, .sh-split__back { --px: 90px; }
     .sh-art:not(.sh-hero__art) .sh-card { animation: sh-reveal linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
   }
 

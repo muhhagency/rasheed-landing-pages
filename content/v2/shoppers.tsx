@@ -19,7 +19,6 @@ const GET_APP: ShCta = { label: "Get the app", href: CONTACT.appHref, variant: "
 const HERO_CTAS: ShCta[] = [GET_APP, { label: "See how it works", href: "#capture", variant: "ghost", icon: "arrowDown" }];
 
 export const SH_HERO = {
-  badge: { icon: "user" as IconName, label: "For shoppers" },
   // Owner review (Dec 2026): headline and lead from the client's review document.
   headline: "Keep all your expenses in a private diary that stays on your phone.",
   lead: "Rasheed is not just a digital receipts wallet, it's your friendly budgeting and expenses tracker that enables you to log every expense in an easy way and see exactly where your money goes.",
@@ -40,11 +39,11 @@ export const SH_HERO = {
 export const SH_CAPTURE = {
   id: "capture",
   badge: { icon: "receipt" as IconName, label: "Log it your way" },
-  title: "Add any expense, any way you like.",
+  title: "Flexible ways to log your expense, tailored to your daily routine.",
   feature: {
     tag: "No internet",
     title: "Tap it",
-    body: <>Powered by <TapCeipt /> technology, your receipts are healthy, digital, and accessible with a single tap.</>,
+    body: <>Just tap your phone on a <TapCeipt /> device at checkout and the receipt goes directly into the right Pocket, categorized and organized.</>,
     // Generated scene with the real TapCeipt face print and the real app receipt screen composited in.
     image: {
       src: "/v2/tap-card-photo-1580.webp",
@@ -66,7 +65,7 @@ export type { FlipKind };
 
 export const SH_FLIP = {
   id: "flip",
-  badge: { icon: "flip" as IconName, label: "The flip" },
+  badge: { icon: "flip" as IconName, label: "Flip and win" },
   title: "Flip your receipt. Win something every time.",
   lead: <>Every <TapCeipt /> receipt has a back. Flip it to see your reward. There is always something, and sometimes it is big.</>,
   cards: [
@@ -79,7 +78,7 @@ export const SH_FLIP = {
 
 export const SH_GIFTS = {
   id: "gifts",
-  badge: { icon: "gift" as IconName, label: "Points and gifts" },
+  badge: { icon: "gift" as IconName, label: "Gifts marketplace" },
   title: "Use your points to get real gifts.",
   lead: "Every receipt gives you Green Points. Use them to get real products. We deliver them, or you pick them up from the store.",
   checks: [
@@ -95,22 +94,9 @@ export const SH_GIFTS = {
   delivery: { thumb: "/v2/thumb-headphones.webp", title: "Wireless headphones", sub: "Delivery · On the way" },
 };
 
-export const SH_STORES = {
-  id: "stores",
-  badge: { icon: "card" as IconName, label: "Store points" },
-  title: "All your store cards in one place.",
-  lead: "Add the points cards of your favorite stores. You get their points on your receipts automatically. To use them, show a QR code when you pay.",
-  checks: [
-    "Add a store card once. Get points on every receipt.",
-    "Tell the cashier how many points to use. They scan, and you approve.",
-    "Store points belong to each store. They are separate from your Green Points.",
-  ],
-  phone: { src: "/v2/ph-scr-storelist.webp", alt: "Points & Gifts in Rasheed, Partner Points tab: five store cards (Rasheed Store, Green Market, Care Pharmacy, Book Corner and Oud House), each with its points" },
-};
-
 export const SH_SPENDING = {
   id: "spending",
-  badge: { icon: "pie" as IconName, label: "Your spending" },
+  badge: { icon: "pie" as IconName, label: "Track spending" },
   title: "See every detail of what you buy.",
   lead: "Each expense keeps its items, total and tax invoice. Rasheed puts it in a category and a Pocket, so you always know where your money goes.",
   checks: [
@@ -128,7 +114,7 @@ export const SH_SHARED = {
   id: "shared-pocket",
   badge: { icon: "users" as IconName, label: "Shared Pocket" },
   title: "Share your expenses with your family.",
-  lead: "Make a Shared Pocket for your family. Everyone adds what they spend, and you all see one budget. Add your kids too, so they learn good spending habits. Planning a trip with friends? Open a Fallah. Everyone adds what they pay, Rasheed shows who owes whom, and you settle up and close it.",
+  lead: "Make a Shared Pocket for your family. Everyone adds what they spend, and you all see one budget. Add your kids too, so they learn good spending habits.",
   checks: [
     "Invite your family to one Shared Pocket",
     "Every expense shows up in one place, for everyone",
@@ -140,19 +126,14 @@ export const SH_SHARED = {
     alt: "A Shared Pocket called Family in the Rasheed app: a monthly budget of 5,000 with 2,480 spent, and its 4 members: you as owner, your partner as admin, and two kids, each with what they spent",
   },
   chip: { title: "2,480 of 5,000", sub: "Spent together this month" },
-  // Real app screen (Fallah settlement), neutral copy from Figma.
-  settle: {
-    src: "/v2/ph-scr-settle.webp",
-    alt: "Settling a Fallah called Family Trip in Rasheed: 1,240 spent, two members are owed money back and two owe the group, with a Confirm Settle up button",
-  },
 };
 
 // Owner review (Dec 2026): two new sections. Copy approved by the owner.
 export const SH_POCKETS = {
   id: "pockets",
-  badge: { icon: "wallet" as IconName, label: "Pockets" },
+  badge: { icon: "wallet" as IconName, label: "Organize Pockets" },
   title: "A Pocket for every purpose.",
-  lead: "Keep your expenses apart. Make a Pocket for the home, one for the car and one just for you, each with its own budget. Share a Pocket with your family and spend together.",
+  lead: "Keep your expenses apart. Make Pockets for home, work and one just for you, each with its own budget.",
   phone: {
     src: "/v2/ph-scr-pockets.webp",
     alt: "The Pockets screen in Rasheed: three Pockets called Essentials, Family and Car, each with what was spent, what is left and its monthly cycle",
@@ -161,7 +142,7 @@ export const SH_POCKETS = {
 
 export const SH_BUDGET = {
   id: "budgeting",
-  badge: { icon: "sliders" as IconName, label: "Smart budgets" },
+  badge: { icon: "sliders" as IconName, label: "Plan budgets" },
   title: "Plan your month before you spend it.",
   lead: "Set a budget for each Pocket and split it into Slices for groceries, bills or fuel. Choose its cycle, and always see how much is left.",
   phone: {
@@ -199,7 +180,6 @@ export const SH_VOICES = {
     { quote: "I flipped a receipt and won a free gift. Now I always tap.", initials: "SA", name: "[Name]", role: "Rasheed user" },
     { quote: "Our family shares one Pocket now. My kids add their own expenses and think before they buy.", initials: "KF", name: "[Name]", role: "Rasheed user" },
     { quote: "I just say what I paid and Rasheed saves it. It takes two seconds.", initials: "RM", name: "[Name]", role: "Rasheed user" },
-    { quote: "All my store points are in one place. I don't carry store cards anymore.", initials: "HS", name: "[Name]", role: "Rasheed user" },
     { quote: "The monthly statistics showed me where I spend too much. Now I plan before I buy.", initials: "YT", name: "[Name]", role: "Rasheed user" },
   ],
 };
@@ -215,13 +195,13 @@ export const SH_FAQ = {
     { q: <>What if a store doesn&apos;t have <TapCeipt />?</>, a: "Add the expense yourself. Type it, say it, take a photo of the paper receipt, or upload a file." },
     { q: "What do I get when I flip a receipt?", a: "One of four things: Green Points, extra points, a voucher or a free gift. You always get something." },
     { q: "How do I use a voucher?", a: "Open it in My Gifts and show the QR code when you pay. The cashier scans it. That is all." },
-    { q: "Are Green Points the same as store points?", a: "No. Green Points come from Rasheed. You use them for gifts. Store points belong to each store. You use them only at that store." },
+    { q: "Does Rasheed work without internet?", a: <>Yes. Tap your phone on a <TapCeipt /> device and the receipt is saved on your phone, even offline. It syncs when you&apos;re back online.</> },
   ] as { q: React.ReactNode; a: React.ReactNode }[],
 };
 
 export const SH_CTA = {
   id: "get-app",
   title: "Start using Rasheed today.",
-  lead: "Get your first receipt in seconds. No account needed.",
+  lead: "Log your first expense in seconds. No registration needed.",
   note: <>Free on <a href={CONTACT.iosHref} target="_blank" rel="noopener noreferrer">iPhone</a> and <a href={CONTACT.androidHref} target="_blank" rel="noopener noreferrer">Android</a></>,
 };

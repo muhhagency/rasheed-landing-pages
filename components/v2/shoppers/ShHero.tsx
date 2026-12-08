@@ -1,5 +1,4 @@
 import type { SH_HERO } from "@/content/v2/shoppers";
-import { Badge } from "@/components/v2/ui/Badge";
 import { Button } from "@/components/v2/ui/Button";
 import { Icon } from "@/components/v2/ui/Icon";
 import type { CelebrationLocale } from "./CelebrationScene";
@@ -12,7 +11,6 @@ export function ShHero({ content: c }: { content: typeof SH_HERO; locale?: Celeb
     <section className="sh-hero" aria-labelledby="sh-hero-title">
       <div className="v2-container sh-hero__inner">
         <div className="sh-hero__text">
-          <Badge icon={c.badge.icon}>{c.badge.label}</Badge>
           <h1 id="sh-hero-title" className="v2-h1 sh-hero__title">{c.headline}</h1>
           <p className="sh-hero__lead">{c.lead}</p>
           <div className="v2-btn-row v2-btn-row--stack sh-hero__ctas">
