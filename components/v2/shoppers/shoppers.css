@@ -215,37 +215,25 @@
 .sh-flip__head { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; }
 .sh-flip__head .v2-h2 { max-inline-size: 640px; }
 .sh-flip__lead { margin: 20px 0 0 0; max-inline-size: 520px; font-size: 18px; line-height: 1.55; color: var(--stage-ink-72); }
-/* The app's flip in a phone: three screens stacked; at rest only the reward shows. */
+/* Two phones: the lucky receipt behind, the app's flip in front (three
+   screens stacked; at rest only the reward shows). */
+.sh-flip__art { position: relative; inline-size: 520px; direction: ltr; }
+.sh-flip__lucky {
+  position: absolute; inset-block-start: 60px; inset-inline-start: 0; inline-size: 270px; block-size: auto; rotate: -6deg;
+  filter: drop-shadow(0 30px 40px var(--stage-shadow));
+}
 .sh-flip__phone {
-  position: relative; inline-size: 300px; aspect-ratio: 616 / 1256; margin-inline-end: 40px;
+  position: relative; inline-size: 300px; aspect-ratio: 616 / 1256; margin-inline-start: auto; rotate: 3deg;
   filter: drop-shadow(0 30px 40px var(--stage-shadow)) drop-shadow(0 0 28px color-mix(in srgb, var(--stage-accent) 22%, transparent));
 }
 .sh-flip__phone img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
 .sh-flip__phone img:last-child { opacity: 1; }
-.sh-flip__grid { list-style: none; margin: 56px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.sh-flipcard { box-sizing: border-box; padding: 28px; border-radius: var(--radius-card-lg); }
-.sh-flipcard--points { margin-block-start: 60px; background: color-mix(in srgb, var(--brand-royalpurple-500) 45%, transparent); border: 1px solid var(--stage-line); }
-.sh-flipcard--extra { margin-block-start: 40px; background: color-mix(in srgb, var(--brand-green-500) 10%, transparent); border: 1px solid color-mix(in srgb, var(--stage-accent) 25%, transparent); }
-.sh-flipcard--voucher { margin-block-start: 20px; background: color-mix(in srgb, var(--brand-green-500) 16%, transparent); border: 1px solid color-mix(in srgb, var(--stage-accent) 40%, transparent); }
-.sh-flipcard--gift {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--stage-accent) 28%, transparent), color-mix(in srgb, var(--brand-royalpurple-500) 60%, transparent));
-  border: 1px solid color-mix(in srgb, var(--stage-accent) 60%, transparent);
-}
-.sh-flipcard__kicker { font-size: 12px; font-weight: var(--font-weight-semibold); letter-spacing: 0.1em; text-transform: uppercase; color: var(--stage-ink-72); }
-.sh-flipcard__title { margin: 8px 0 0 0; font-size: 20px; font-weight: var(--font-weight-semibold); color: var(--text-headings); }
-.sh-flipcard__body { margin: 6px 0 0 0; font-size: 15px; line-height: 1.5; color: var(--stage-ink-72); }
-@media (max-width: 1199px) {
-  .sh-flip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sh-flipcard { margin-block-start: 0; }
-}
 @media (max-width: 900px) {
   .sh-flip__head { grid-template-columns: 1fr; gap: 32px; }
   .sh-flip__lead { font-size: 17px; }
-  .sh-flip__phone { inline-size: 240px; margin-inline: auto; }
-  .sh-flip__grid { margin-block-start: 40px; }
-}
-@media (max-width: 600px) {
-  .sh-flip__grid { grid-template-columns: 1fr; gap: var(--spacing-md); }
+  .sh-flip__art { inline-size: min(100%, 420px); margin-inline: auto; }
+  .sh-flip__lucky { inline-size: 52%; inset-block-start: 10%; }
+  .sh-flip__phone { inline-size: 58%; }
 }
 .sh-voucher__main {
   flex: 1; box-sizing: border-box; padding: 14px 16px;
@@ -316,7 +304,7 @@
 }
 
 /* ---------- Shared Pocket ---------- */
-.sh-shared__chip { inset-inline-start: 0; inset-block-start: 470px; }
+.sh-shared__chip { inset-inline-start: 370px; inset-block-start: 560px; }
 
 /* ---------- Statistics ---------- */
 .sh-stats { padding-block-end: 72px; }
@@ -611,15 +599,14 @@
 [dir="rtl"] .sh-gifts__delivery .sh-tick { margin-inline: 0 6px; }
 
 /* Arabic letters must stay joined: no tracking, no uppercase, and more line height. */
-:lang(ar) .sh-flipcard__kicker { letter-spacing: 0; text-transform: none; font-size: 13px; }
-:lang(ar) .sh-capture__title,
+:lang(ar) :lang(ar) .sh-capture__title,
 :lang(ar) .sh-gifts__balance-value,
 :lang(ar) .sh-stat__value,
 :lang(ar) .sh-voucher__amount { letter-spacing: 0; }
 :lang(ar) .sh-capture__title { line-height: 1.3; }
 :lang(ar) .sh-cta__title { letter-spacing: 0; line-height: 1.25; }
 :lang(ar) .sh-hero__lead, :lang(ar) .sh-capture__body, :lang(ar) .sh-way__body,
-:lang(ar) .sh-flip__lead, :lang(ar) .sh-flipcard__body, :lang(ar) .sh-quote__text,
+:lang(ar) .sh-flip__lead, :lang(ar) .sh-quote__text,
 :lang(ar) .sh-faq__more, :lang(ar) .sh-cta__lead { line-height: 1.7; }
 
 /* ============================================================
@@ -658,17 +645,14 @@
   @supports (animation-timeline: view()) {
     .v2-section .v2-badge, .v2-section .v2-h2, .v2-section .v2-lead,
     .v2-section .v2-checks li, .sh-flip__lead,
-    .sh-capture__feature, .sh-way, .sh-flipcard,
+    .sh-capture__feature, .sh-way,
     .sh-faq__list > *, .sh-cta__panel {
       animation: sh-reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 45%;
     }
     /* Lists arrive one after another */
-    .v2-checks li:nth-child(2), .sh-way:nth-child(2), .sh-flipcard:nth-child(2) { animation-range: entry 6% entry 51%; }
-    .v2-checks li:nth-child(3), .sh-way:nth-child(3), .sh-flipcard:nth-child(3) { animation-range: entry 12% entry 57%; }
-    .sh-way:nth-child(4), .sh-flipcard:nth-child(4) { animation-range: entry 18% entry 63%; }
-    .sh-way__icon { animation: sh-icon-pop linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+    .v2-checks li:nth-child(2), .sh-way:nth-child(2),     .v2-checks li:nth-child(3), .sh-way:nth-child(3),     .sh-way:nth-child(4),     .sh-way__icon { animation: sh-icon-pop linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
 
     /* Phones slide in and settle; in two-phone pairs the back one fans out
        from behind the front one */
@@ -715,9 +699,7 @@
 
   /* ---------- Hover lift ---------- */
   /* (Testimonials sit in the marquee, which scrolls on its own: no reveal there.) */
-  .sh-flipcard, .sh-capture__feature, .sh-quote { transition: transform .25s ease; }
-  .sh-flipcard:hover, .sh-capture__feature:hover, .sh-quote:hover { transform: translateY(-6px); }
-  .sh-way:hover .sh-way__icon { transform: scale(1.08); }
+      .sh-way:hover .sh-way__icon { transform: scale(1.08); }
   .sh-way__icon { transition: transform .25s ease; }
 }
 
