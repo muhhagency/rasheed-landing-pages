@@ -74,12 +74,11 @@ export const SH_FLIP = {
     label: "The receipt flip in the Rasheed app: tap your phone on the TapCeipt, the Rasheed Store receipt arrives with Flip to see what you got, then its back: +10 Green Points and 12 Rasheed Store points",
     shots: ["/v2/ph-scr-flip-ready.webp", "/v2/ph-scr-flip-receipt.webp", "/v2/ph-scr-flip-points.webp"],
   },
-  cards: [
-    { kind: "points", kicker: "Every receipt", title: "Green Points", body: "Get points on every receipt. They go straight to your balance." },
-    { kind: "extra", kicker: "Lucky receipt", title: "Extra points", body: "Some receipts give you more, up to nine times your usual points." },
-    { kind: "voucher", kicker: "Better", title: "Vouchers", body: "A discount at a store. It waits in My Gifts. Show the QR code when you pay." },
-    { kind: "gift", kicker: "The big one", title: "Free gifts", body: "Sometimes you win a real product. We deliver it, or you pick it up." },
-  ] as { kind: FlipKind; kicker: string; title: string; body: string }[],
+  // Second phone, behind: a lucky receipt's back (original screen, brand-neutral).
+  lucky: {
+    src: "/v2/ph-scr-flip-extra.webp",
+    alt: "A lucky receipt's back in Rasheed: +90 Green Points, extra points at 9 times your usual, and 12 Rasheed Store points",
+  },
 };
 
 export const SH_GIFTS = {
