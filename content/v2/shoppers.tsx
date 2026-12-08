@@ -125,11 +125,11 @@ export const SH_SHARED = {
     "Every expense shows up in one place, for everyone",
     "Add your kids so they learn to plan and spend well",
   ],
-  // Original app screens (front first): the family Pocket, and joining a
-  // shared Pocket by its QR code behind it.
+  // Original app screens (front first): the family Pocket, and behind it the
+  // moment a shared Pocket is created, ready to invite members.
   phones: [
     { src: "/v2/ph-scr-shared.webp", alt: "A Shared Pocket called Family in the Rasheed app: a monthly budget of 5,000 with 2,480 spent, and its 4 members: you as owner, your partner as admin, and two kids, each with what they spent" },
-    { src: "/v2/ph-scr-join.webp", alt: "Joining a shared Pocket in Rasheed by scanning its QR code" },
+    { src: "/v2/ph-scr-shared-created.webp", alt: "Pocket created in Rasheed: a permanent Shared Pocket called Family Expenses, with Invite Members and Go to Pockets buttons" },
   ],
   chip: { title: "2,480 of 5,000", sub: "Spent together this month" },
 };
@@ -154,10 +154,11 @@ export const SH_BUDGET = {
   badge: { icon: "sliders" as IconName, label: "Plan budgets" },
   title: "Plan your month before you spend it.",
   lead: "Set a budget for each Pocket and split it into Slices for groceries, bills or fuel. Choose its cycle, and always see how much is left.",
-  // Original app screens (front first): the budget's Slices, then the budget.
+  // Latest original app screens (front first): setting the budget with its
+  // Slices, then choosing the kind of budget.
   phones: [
-    { src: "/v2/ph-scr-slices.webp", alt: "The budget's Slices in Rasheed: 3,000 of 5,000 sliced into Groceries 1,000, Bills 900, Fuel 600 and Dining 500, with 2,000 left to slice" },
-    { src: "/v2/ph-scr-budget.webp", alt: "Setting a Pocket budget in Rasheed: a limit of 5,000, a cycle of weekly, monthly or yearly, and Slices with 1,500 of the 5,000 already sliced" },
+    { src: "/v2/ph-scr-slices.webp", alt: "Setting a Pocket budget in Rasheed: a limit of 5,000 a month, and Slices with Groceries 1,000 of the 5,000 sliced and 4,000 remaining" },
+    { src: "/v2/ph-scr-budget-type.webp", alt: "Choosing a Pocket's budget in Rasheed: no budget, a basic limit and cycle, or an advanced budget with category Slices" },
   ],
 };
 

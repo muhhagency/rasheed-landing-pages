@@ -304,7 +304,7 @@
 }
 
 /* ---------- Shared Pocket ---------- */
-.sh-shared__chip { inset-inline-start: 0; inset-block-start: 470px; }
+.sh-shared__chip { inset-inline-start: 370px; inset-block-start: 560px; }
 
 /* ---------- Statistics ---------- */
 .sh-stats { padding-block-end: 72px; }
