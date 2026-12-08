@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 // Hub layout. "fullscreen": the video fills the screen behind the text.
 // "panel" (chosen by the owner, Dec 2026): the video sits in a rounded panel beside the text.
 const HUB_LAYOUT: "fullscreen" | "panel" = "fullscreen";
+// Website Comments V 1.0: a version without the stats row. Set false to hide it.
+const HUB_STATS = true;
 
 // Hub (`/`): one full-viewport hero that routes to the three audiences.
 // It renders its own minimal shell (no PageShell).
@@ -43,7 +45,7 @@ export default function HubPage() {
             <HubPanel alt={HUB.heroAlt} chip={HUB.panelChip} />
           </div>
         )}
-        <HubStats label={HUB.statsLabel} items={HUB.stats} />
+        {HUB_STATS && <HubStats label={HUB.statsLabel} items={HUB.stats} />}
         <SiteFooter />
       </div>
     </div>

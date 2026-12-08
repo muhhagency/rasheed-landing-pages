@@ -23,25 +23,25 @@
   .v2-header__panel { inset-block-start: 68px; }
 }
 
-/* Footer: one for every page (SiteFooter). Logo and slogan, then the slim
-   row from the hub. The hub strips the band in hub.css. */
-.v2-footer { background: var(--stage-footer); border-block-start: 1px solid var(--stage-line); padding-block: var(--spacing-2xl) var(--spacing-xl); margin-block-start: auto; }
-.v2-footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
-.v2-footer__brand img { display: block; block-size: 40px; inline-size: auto; }
-.v2-footer__tag {
-  margin: 0; padding-inline-start: var(--spacing-md); border-inline-start: 1px solid var(--stage-line);
-  font-size: 18px; font-weight: var(--font-weight-semibold); color: var(--stage-ink);
-}
+/* Footer: one thin row for every page (SiteFooter): logo and slogan, links,
+   then copyright and socials. The hub strips the band in hub.css. */
+.v2-footer { background: var(--stage-footer); border-block-start: 1px solid var(--stage-line); padding-block: var(--spacing-lg); margin-block-start: auto; }
 .v2-footer__row {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md);
-  margin-block-start: var(--spacing-lg); padding-block-start: var(--spacing-md);
-  border-block-start: 1px solid var(--stage-line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--spacing-md) var(--spacing-xl);
   font-size: 13px; color: var(--stage-ink-72);
 }
-.v2-footer__copy { white-space: nowrap; }
+.v2-footer__brand { display: flex; align-items: center; gap: var(--spacing-sm); }
+.v2-footer__brand img { display: block; block-size: 32px; inline-size: auto; }
+.v2-footer__tag {
+  margin: 0; padding-inline-start: var(--spacing-sm); border-inline-start: 1px solid var(--stage-line);
+  font-size: 14px; font-weight: var(--font-weight-semibold); color: var(--stage-ink); white-space: nowrap;
+}
 .v2-footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg); }
 .v2-footer__nav a { color: color-mix(in srgb, var(--brand-white) 80%, transparent); text-decoration: none; }
 .v2-footer__nav a:hover { color: var(--text-action-hover); }
+.v2-footer__end { display: flex; align-items: center; gap: var(--spacing-md); }
+.v2-footer__copy { white-space: nowrap; }
 .v2-footer__socials { display: flex; align-items: center; gap: var(--spacing-xs); }
 .v2-footer__socials a {
   inline-size: 30px; block-size: 30px; border-radius: var(--radius-pill);
@@ -52,21 +52,26 @@
 .v2-footer__socials a:hover { color: var(--stage-accent); }
 .v2-footer__socials svg { inline-size: 14px; block-size: 14px; }
 @media (max-width: 1180px) {
-  .v2-footer__row { flex-wrap: wrap; }
+  .v2-footer__wide-only { display: none; }
+  .v2-footer__row { column-gap: var(--spacing-md); }
   .v2-footer__nav { gap: var(--spacing-md); }
 }
-@media (max-width: 900px) {
-  .v2-footer { padding-block: var(--spacing-xl) var(--spacing-lg); }
-  .v2-footer__desk-only { display: none; }
-  .v2-footer__brand img { block-size: 32px; }
-  .v2-footer__tag { font-size: 15px; padding-inline-start: var(--spacing-sm); }
-  .v2-footer__row {
-    flex-wrap: nowrap; justify-content: flex-start; margin-block-start: var(--spacing-md); padding-block-start: var(--spacing-sm);
-    font-size: 11px; color: color-mix(in srgb, var(--brand-white) 66%, transparent);
-  }
-  .v2-footer__nav { gap: var(--spacing-sm); flex-wrap: nowrap; }
-  .v2-footer__socials { gap: 6px; margin-inline-start: auto; }
-  .v2-footer__socials a { inline-size: 24px; block-size: 24px; }
-  .v2-footer__socials svg { inline-size: 11px; block-size: 11px; }
+/* Narrow screens: logo and slogan on the first line, then links, then
+   copyright and socials at the end. */
+@media (max-width: 1000px) {
+  .v2-footer__brand { flex-basis: 100%; }
+  .v2-footer__end { margin-inline-start: auto; }
 }
-@media (max-width: 400px) { .v2-footer__row { flex-wrap: wrap; } }
+@media (max-width: 900px) {
+  .v2-footer { padding-block: var(--spacing-md); }
+  .v2-footer__desk-only, .v2-footer__wide-only { display: none; }
+  .v2-footer__row { gap: var(--spacing-sm) var(--spacing-md); font-size: 12px; color: color-mix(in srgb, var(--brand-white) 66%, transparent); }
+  .v2-footer__nav { gap: var(--spacing-md); }
+  .v2-footer__end { gap: var(--spacing-sm); }
+  .v2-footer__socials { gap: 6px; }
+  .v2-footer__socials a { inline-size: 26px; block-size: 26px; }
+  .v2-footer__socials svg { inline-size: 12px; block-size: 12px; }
+}
+@media (max-width: 420px) {
+  .v2-footer__end { flex-basis: 100%; justify-content: space-between; margin-inline-start: 0; }
+}
