@@ -15,7 +15,7 @@ The current design is **Redesign 2026**: dark "stage" surfaces, ported from the 
 
 | Route | Page | Primary CTA |
 |---|---|---|
-| `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STATS` hides the stats row; `/preview/hub-no-stats` is a review-only copy without stats, noindexed and kept out of the sitemap), routes to the three audiences | For shoppers, For retailers, For corporates |
+| `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STRIP` picks stats, one line per audience, or nothing above the footer; `/preview/hub-no-stats` and `/preview/hub-audiences` are review-only copies, noindexed and kept out of the sitemap), routes to the three audiences | For shoppers, For retailers, For corporates |
 | `/app` | Shoppers | Get the app |
 | `/for-retailers` | Retailers | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/for-corporates` | Corporates | Book a demo (header shows this only), Get a quote, WhatsApp, call |
