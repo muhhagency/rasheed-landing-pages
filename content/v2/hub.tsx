@@ -36,6 +36,16 @@ export const HUB = {
     { label: "For retailers", href: "/for-retailers", variant: "ghost", icon: "arrowRight" },
     { label: "For corporates", href: "/for-corporates", variant: "ghost", icon: "arrowRight" },
   ] as HubCta[],
+  // Review preview (/preview/hub-audiences): one line per audience in place of
+  // the stats. Each line is that page's own hero headline.
+  audiences: {
+    label: "Who Rasheed is for",
+    items: [
+      { icon: "user", title: "Individuals", text: "Keep all your expenses in a private diary that stays on your phone.", href: "/app" },
+      { icon: "store", title: "Retailers", text: "Every checkout, a customer moment.", href: "/for-retailers" },
+      { icon: "building", title: "Corporates", text: "Team spending, without the paperwork.", href: "/for-corporates" },
+    ] as { icon: IconName; title: string; text: string; href: string }[],
+  },
   statsLabel: "Rasheed in numbers",
   stats: [
     { value: "[000K+]", label: "People using Rasheed" },

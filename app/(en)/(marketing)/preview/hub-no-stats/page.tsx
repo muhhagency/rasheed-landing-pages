@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function HubNoStatsPreview() {
-  return <HubScreen layout={HUB_LAYOUT} stats={false} />;
+  return <HubScreen layout={HUB_LAYOUT} strip="none" />;
 }

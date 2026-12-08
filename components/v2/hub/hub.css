@@ -114,6 +114,28 @@
 .hub-stats .v2-stats__num { font-size: clamp(28px, 2.6vw, 40px); }
 .hub-stats .v2-stats__label { color: color-mix(in srgb, var(--brand-white) 76%, transparent); }
 
+/* ---------- Audiences (review preview) ---------- */
+/* One line per audience in the stats row's place, same thin dividers. */
+.hub-aud__list { list-style: none; margin: 0; padding: 0 0 var(--spacing-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub-aud__list > li { padding-inline: var(--spacing-xl); border-inline-start: 1px solid var(--stage-line); }
+.hub-aud__list > li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.hub-aud__item {
+  display: grid; grid-template-columns: auto 1fr; column-gap: var(--spacing-sm); row-gap: var(--spacing-2xs);
+  color: inherit; text-decoration: none;
+}
+.hub-aud__icon {
+  grid-row: span 2; inline-size: 40px; block-size: 40px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--stage-accent) 14%, transparent); color: var(--stage-accent);
+}
+.hub-aud__icon svg { inline-size: 20px; block-size: 20px; }
+.hub-aud__title { display: flex; align-items: center; gap: var(--spacing-2xs); font-size: 18px; font-weight: var(--font-weight-semibold); color: var(--stage-ink); }
+.hub-aud__title svg { inline-size: 16px; block-size: 16px; transition: translate .2s ease; }
+.hub-aud__text { font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--brand-white) 76%, transparent); }
+.hub-aud__item:hover .hub-aud__title { color: var(--stage-accent); }
+.hub-aud__item:hover .hub-aud__title svg { translate: 3px 0; }
+[dir="rtl"] .hub-aud__title svg { transform: scaleX(-1); }
+
 /* ---------- Footer ---------- */
 /* The shared SiteFooter, without its band: it sits inside the hub frame,
    under a thin line. */
@@ -153,6 +175,12 @@
   .hub-stats .v2-stats > div { padding-inline: var(--spacing-md); }
   .hub-stats .v2-stats > div:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
   .hub-stats .v2-stats__num { font-size: 26px; }
+  .hub-aud__list { grid-template-columns: 1fr; padding-block-start: var(--spacing-xs); }
+  .hub-aud__list > li { padding-inline: 0; padding-block: var(--spacing-sm); border-inline-start: 0; border-block-start: 1px solid var(--stage-line); }
+  .hub-aud__list > li:first-child { border-block-start: 0; }
+  .hub-aud__icon { inline-size: 34px; block-size: 34px; }
+  .hub-aud__title { font-size: 16px; }
+  .hub-aud__text { font-size: 13px; }
   .hub-stats .v2-stats__label { margin-block-start: var(--spacing-2xs); font-size: 12px; }
 
 }

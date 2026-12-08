@@ -4,15 +4,18 @@ import { HubPanel } from "./HubPanel";
 import { HubHeader } from "./HubHeader";
 import { HubHero } from "./HubHero";
 import { HubStats } from "./HubStats";
+import { HubAudiences } from "./HubAudiences";
 import { SiteFooter } from "@/components/v2/layout/SiteFooter";
 import { HUB } from "@/content/v2/hub";
 
 // The hub screen: one full-viewport hero that routes to the three audiences,
 // with its own minimal shell (no PageShell). Rendered by `/` and by the
-// review-only preview at /preview/hub-no-stats.
+// review-only previews under /preview.
 // layout "fullscreen": the video fills the screen behind the text.
 // layout "panel": the video sits in a rounded panel beside the text.
-export function HubScreen({ layout, stats }: { layout: "fullscreen" | "panel"; stats: boolean }) {
+// strip: what sits above the footer: the stats, one line per audience, or nothing.
+export type HubStrip = "stats" | "audiences" | "none";
+export function HubScreen({ layout, strip }: { layout: "fullscreen" | "panel"; strip: HubStrip }) {
   const hero = (
     <HubHero
       badge={HUB.badge}
@@ -34,7 +37,8 @@ export function HubScreen({ layout, stats }: { layout: "fullscreen" | "panel"; s
             <HubPanel alt={HUB.heroAlt} chip={HUB.panelChip} />
           </div>
         )}
-        {stats && <HubStats label={HUB.statsLabel} items={HUB.stats} />}
+        {strip === "stats" && <HubStats label={HUB.statsLabel} items={HUB.stats} />}
+        {strip === "audiences" && <HubAudiences label={HUB.audiences.label} items={HUB.audiences.items} />}
         <SiteFooter />
       </div>
     </div>
