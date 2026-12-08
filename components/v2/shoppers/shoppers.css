@@ -320,6 +320,7 @@
 
 /* ---------- Statistics ---------- */
 .sh-stats { padding-block-end: 72px; }
+.sh-stats__chip { inset-inline-start: 0; inset-block-start: 470px; }
 .sh-stat { display: block; padding: 14px 16px; }
 .sh-stat .sh-card__sub { margin: 0; }
 .sh-stat__value { display: block; margin-block-start: 2px; font-size: 22px; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; }
