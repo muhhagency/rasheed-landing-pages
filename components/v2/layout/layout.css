@@ -64,14 +64,18 @@
 }
 @media (max-width: 900px) {
   .v2-footer { padding-block: var(--spacing-md); }
-  .v2-footer__desk-only, .v2-footer__wide-only { display: none; }
+  .v2-footer__nav .v2-footer__desk-only, .v2-footer__nav .v2-footer__wide-only { display: none; }
   .v2-footer__row { gap: var(--spacing-sm) var(--spacing-md); font-size: 12px; color: color-mix(in srgb, var(--brand-white) 66%, transparent); }
-  .v2-footer__nav { gap: var(--spacing-md); }
+  .v2-footer__brand img { flex: none; }
+  .v2-footer__tag { white-space: normal; }
+  /* 44px tap areas; the social circles still look 30px */
+  .v2-footer__row { row-gap: var(--spacing-2xs); }
+  .v2-footer__nav { gap: var(--spacing-2xs); margin-inline-start: -6px; }
+  .v2-footer__nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 6px; }
   .v2-footer__end { gap: var(--spacing-sm); }
-  .v2-footer__socials { gap: 6px; }
-  .v2-footer__socials a { inline-size: 26px; block-size: 26px; }
-  .v2-footer__socials svg { inline-size: 12px; block-size: 12px; }
+  .v2-footer__socials { gap: 0; margin-inline-end: -7px; }
+  .v2-footer__socials a { box-sizing: border-box; inline-size: 44px; block-size: 44px; padding: 7px; background-clip: content-box; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .v2-footer__end { flex-basis: 100%; justify-content: space-between; margin-inline-start: 0; }
 }

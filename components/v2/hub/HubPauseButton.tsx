@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/v2/ui/Icon";
 
 // Pause/play control for the hub background video (WCAG 2.2.2). Hidden by
-// CSS wherever the video does not play (mobile, reduced motion).
+// CSS where the video does not play (reduced motion).
 export function HubPauseButton({ videoId = "hub-video", pauseLabel, playLabel }: { videoId?: string; pauseLabel: string; playLabel: string }) {
   const [playing, setPlaying] = useState(true);
 

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-// Desktop-only background video. It ships with preload="none" and no
-// autoplay attribute, so phones and reduced-motion visitors never download
-// it; it only starts when the viewport is wide and motion is allowed.
+// Background video. Phones and tablets get a lighter crop of the same footage
+// around the hand, phone and device. It ships with preload="none" and no
+// autoplay attribute, so reduced-motion visitors never download it. No poster:
+// the still behind it (HubMedia) covers loading and blocked autoplay.
 // HubPauseButton finds it by id and sets data-user-paused when paused by hand.
-const PLAY_QUERY = "(min-width: 901px) and (prefers-reduced-motion: no-preference)";
+const PLAY_QUERY = "(prefers-reduced-motion: no-preference)";
 
-export function HubVideo({ src, poster }: { src: string; poster: string }) {
+export function HubVideo({ src, mobileSrc }: { src: string; mobileSrc: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -32,13 +33,14 @@ export function HubVideo({ src, poster }: { src: string; poster: string }) {
       ref={ref}
       id="hub-video"
       className="hub-media__video"
-      src={src}
-      poster={poster}
       muted
       loop
       playsInline
       preload="none"
       aria-hidden="true"
-    />
+    >
+      <source media="(max-width: 900px)" src={mobileSrc} type="video/mp4" />
+      <source src={src} type="video/mp4" />
+    </video>
   );
 }
