@@ -144,21 +144,12 @@
 
 /* ---------- Mobile (Mobile canvas, 390) ---------- */
 @media (max-width: 900px) {
-  .hub-media__video, .hub-pause { display: none; }
-  .hub-media__img { block-size: 72%; object-position: 50% 40%; }
-  .hub-media__scrim {
-    background: linear-gradient(180deg,
-      color-mix(in srgb, var(--stage-deep) 50%, transparent) 0%,
-      color-mix(in srgb, var(--stage-deep) 5%, transparent) 16%,
-      color-mix(in srgb, var(--stage-deep) 18%, transparent) 34%,
-      color-mix(in srgb, var(--stage-deep) 90%, transparent) 56%,
-      var(--stage-deep) 72%);
-  }
   [dir="rtl"] .hub-media__scrim { transform: none; }
 
   .hub-frame { padding: var(--gutter-mobile); }
   .hub-header { block-size: 44px; }
   .hub-header__logo img { block-size: 30px; }
+  .hub-pause { inline-size: 44px; block-size: 44px; }
 
   .hub-main { justify-content: flex-end; gap: var(--spacing-md); max-inline-size: none; padding-block: var(--spacing-3xl) var(--spacing-md); }
   .hub-h1.v2-h1 { font-size: 36px; line-height: 1.12; }
@@ -186,25 +177,63 @@
 }
 
 
-/* Phones: the owner-approved hero text is longer than the canvas copy, so the
-   photo gets a fixed height and the text starts below its bright centre. The
-   hub may scroll a little; nothing is cut. Tablets and phones. */
+/* Phones and tablets: the video crop (864 x 816) spans the width at the top
+   and the text starts over its lower part. --hub-clear is the space kept clear
+   for the video: it shrinks on short screens so the first button stays in
+   view. --hub-text is where the text begins; the scrim is solid from there. */
 @media (max-width: 900px) {
-  .hub-media__img { block-size: 125vw; }
+  .hub {
+    --hub-clear: clamp(36vw, 100svh - 465px, 60vw);
+    --hub-text: calc(var(--gutter-mobile) + 44px + var(--hub-clear));
+  }
+  .hub-media__img, .hub-media__video { block-size: auto; aspect-ratio: 864 / 816; object-position: 50% 50%; }
   .hub-media__scrim {
     inset-block-end: auto;
-    block-size: 125vw;
+    block-size: max(95vw, var(--hub-text) + 80px);
     background: linear-gradient(180deg,
-      color-mix(in srgb, var(--stage-deep) 50%, transparent) 0%,
-      color-mix(in srgb, var(--stage-deep) 5%, transparent) 16%,
-      color-mix(in srgb, var(--stage-deep) 18%, transparent) 42%,
-      color-mix(in srgb, var(--stage-deep) 92%, transparent) 70%,
-      var(--stage-deep) 100%);
+      color-mix(in srgb, var(--stage-deep) 55%, transparent) 0,
+      color-mix(in srgb, var(--stage-deep) 8%, transparent) 72px,
+      color-mix(in srgb, var(--stage-deep) 12%, transparent) calc(var(--hub-text) - 80px),
+      color-mix(in srgb, var(--stage-deep) 88%, transparent) var(--hub-text),
+      var(--stage-deep) calc(var(--hub-text) + 70px));
   }
-  .hub-main { justify-content: flex-start; padding-block-start: 62vw; }
+  .hub-main { justify-content: flex-start; padding-block-start: var(--hub-clear); }
 }
 @media (max-width: 600px) {
   .hub-h1.v2-h1 { font-size: 32px; }
+  .hub-main { gap: var(--spacing-sm); }
+  .hub-lead { font-size: 15px; line-height: 1.5; }
+}
+@media (max-width: 340px) {
+  .hub-h1.v2-h1 { font-size: 28px; }
+  .hub-lead { font-size: 14px; }
+}
+/* Phones held sideways: text on the start side, the video on the end side. */
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .hub--fullscreen .hub-media__img, .hub--fullscreen .hub-media__video {
+    inset-inline: auto 0; inline-size: 52%; block-size: 100svh; aspect-ratio: auto; object-position: 50% 40%;
+  }
+  .hub--fullscreen .hub-media__scrim {
+    inset-inline: auto 0; inline-size: 52.5%; block-size: 100svh;
+    background:
+      linear-gradient(90deg, var(--stage-deep) 0%, color-mix(in srgb, var(--stage-deep) 10%, transparent) 34%, transparent 100%),
+      linear-gradient(0deg, var(--stage-deep) 0%, transparent 24%);
+  }
+  .hub--fullscreen .hub-frame { padding: var(--gutter-mobile); }
+  .hub--fullscreen .hub-main { flex-grow: 0; gap: 10px; inline-size: 52%; min-block-size: calc(100svh - 84px); justify-content: center; padding-block: 0; }
+  .hub--fullscreen .hub-h1.v2-h1 { font-size: 26px; line-height: 1.15; }
+  .hub--fullscreen .hub-lead { font-size: 14px; line-height: 1.45; }
+  .hub--fullscreen .hub-ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xs); margin: 0; }
+  .hub--fullscreen .hub-ctas .v2-btn { grid-column: auto; inline-size: 100%; padding-inline: var(--spacing-2xs); font-size: 14px; white-space: nowrap; }
+  .hub--fullscreen .hub-ctas .v2-btn svg { display: none; }
+}
+/* Above 900px the wide video plays: frame the phone and device. */
+@media (min-width: 901px) and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
+  .hub--fullscreen .hub-media__img, .hub--fullscreen .hub-media__video { object-position: 92% 50%; }
+}
+@media (max-width: 720px) and (max-height: 500px) and (orientation: landscape) {
+  .hub--fullscreen .hub-h1.v2-h1 { font-size: 23px; }
+  .hub--fullscreen .hub-ctas .v2-btn { font-size: 13px; letter-spacing: -0.01em; }
 }
 
 /* ---------- Arabic ---------- */
@@ -285,7 +314,7 @@
   .hub--panel .hub-body { grid-template-columns: 1fr; gap: var(--spacing-lg); padding-block-start: var(--spacing-md); }
   .hub--panel .hub-panel { order: -1; }
   .hub--panel .hub-media { block-size: min(62vw, 420px); border-radius: var(--radius-card-lg); }
-  .hub--panel .hub-media__img { block-size: 100%; object-position: 50% 40%; }
+  .hub--panel .hub-media__img, .hub--panel .hub-media__video { block-size: 100%; aspect-ratio: auto; object-position: 50% 40%; }
   .hub--panel .hub-main { padding-block: 0 var(--spacing-md); justify-content: flex-start; }
   .hub-panel__chip { inset-inline-start: 12px; inset-block-end: 12px; padding: 8px 14px 8px 8px; font-size: 13px; }
   .hub-panel__chip-icon { inline-size: 30px; block-size: 30px; }
