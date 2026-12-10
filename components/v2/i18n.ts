@@ -22,7 +22,7 @@ export const UI = {
     logoAlt: "Rasheed",
     home: "Rasheed home",
     navMain: "Main",
-    nav: { app: "Shoppers", retailers: "Retailers", corporates: "Corporates", news: "News" },
+    nav: { app: "Individuals", retailers: "Retailers", corporates: "Corporates", news: "News" },
     getApp: "Get the app",
     bookDemo: "Book a demo",
     openMenu: "Open menu",

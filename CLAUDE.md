@@ -1,6 +1,6 @@
 # Rasheed — Marketing Site
 
-Rebuild of rasheedapp.com. A full-screen hub that routes to three audience pages (shoppers, retailers, corporates) plus a News and events page.
+Rebuild of rasheedapp.com. A full-screen hub that routes to three audience pages (individuals, retailers, corporates) plus a News and events page.
 
 The current design is **Redesign 2026**: dark "stage" surfaces, ported from the approved Claude Design canvas. Its code lives under `components/v2/` and `content/v2/`. The older light-theme components (`components/sections/`, `components/ui/PersonaBand`, `content/*.tsx`) are retired.
 
@@ -15,8 +15,8 @@ The current design is **Redesign 2026**: dark "stage" surfaces, ported from the 
 
 | Route | Page | Primary CTA |
 |---|---|---|
-| `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STRIP` picks stats, one line per audience, or nothing above the footer; `/preview/hub-no-stats` and `/preview/hub-audiences` are review-only copies, noindexed and kept out of the sitemap), routes to the three audiences | For shoppers, For retailers, For corporates |
-| `/app` | Shoppers | Get the app |
+| `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STRIP` picks stats, one line per audience, or nothing above the footer; `/preview/hub-no-stats` and `/preview/hub-audiences` are review-only copies, noindexed and kept out of the sitemap), routes to the three audiences | For individuals, For retailers, For corporates |
+| `/app` | Individuals (the code still says `shoppers`: `content/v2/shoppers.tsx`, `components/v2/shoppers/`) | Get the app |
 | `/for-retailers` | Retailers | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/for-corporates` | Corporates | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/news` | News and events | Get the app |
@@ -129,7 +129,7 @@ English only for now. The Arabic pages are kept but not built until the Arabic p
 - No `localStorage`, no browser storage.
 - Accessibility: semantic landmarks, visible focus states using `--border-focus`, alt text on every image, WCAG AA contrast minimum.
 - Motion: CSS keyframes only, every animation capped to a finite iteration count, and a resting state under `prefers-reduced-motion: reduce`. Exceptions that run continuously must have a visible pause control (WCAG 2.2.2): the hub background video and the testimonial rows (`components/v2/ui/Marquee.tsx`, which also pauses on hover and keyboard focus).
-- Scroll-linked motion uses CSS `animation-timeline` (`view()` / `scroll()`) inside `@supports`, so browsers without it show the page at rest. The Shoppers page motion lives in the `MOTION` block at the end of `shoppers.css`: expressive in the hero (entrance, fan-out, a 3-time float, scroll depth), subtle in the sections (reveals, phones sliding in, staggered lists, hover lift), all inside `prefers-reduced-motion: no-preference`.
+- Scroll-linked motion uses CSS `animation-timeline` (`view()` / `scroll()`) inside `@supports`, so browsers without it show the page at rest. The Individuals page motion lives in the `MOTION` block at the end of `shoppers.css`: expressive in the hero (entrance, fan-out, a 3-time float, scroll depth), subtle in the sections (reveals, phones sliding in, staggered lists, hover lift), all inside `prefers-reduced-motion: no-preference`.
 - Logical properties only (`inset-inline-start`, `padding-block`, `inline-size`), never left/right.
 
 ## Assets
