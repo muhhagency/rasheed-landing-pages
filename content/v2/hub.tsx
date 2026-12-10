@@ -7,11 +7,11 @@ import { TapCeipt } from "@/components/ui/TapCeipt";
 
 export type HubCta = { label: string; href: string; variant: "primary" | "ghost"; icon: IconName };
 
-export const HUB_TITLE = "Rasheed: One tap. Every receipt.";
+export const HUB_TITLE = "Rasheed: Get your receipt into your Pocket with a single tap";
 
 // Plain-text version of the hero lead, for metadata.
 export const HUB_DESCRIPTION =
-  "Rasheed now features TapCeipt technology to enhance your expense logging experience. Just tap your phone on a TapCeipt device at checkout and the receipt goes directly into the right Pocket, categorized and organized. Built for individuals and stores.";
+  "Now Rasheed features TapCeipt technology to enhance your expense logging experience. Just tap your phone on a TapCeipt device at checkout and the receipt goes directly into the proper Pocket, categorized and organized. Built for individuals and stores.";
 
 export const HUB = {
   logoAlt: "Rasheed",
@@ -23,13 +23,14 @@ export const HUB = {
   // the words are the ones printed on the TapCeipt device.
   panelChip: "Tap for receipt",
   badge: "The paperless receipt",
-  // Website Comments V 1.0 (Dec 2026): headline shortened and approved by the owner.
+  // Headline and lead: Website Comments V 1.0 (Dec 2026), client wording with
+  // spelling and grammar fixed.
   headline: {
-    label: "Digital receipts, paper-free. Tap once. It's in your Pocket.",
-    // A non-breaking hyphen and space keep "paper-free" and "your Pocket" together on phones.
-    lines: ["Digital receipts, paper‑free.", "Tap once. It's in your Pocket."],
+    label: "Get your receipt into your Pocket with a single tap.",
+    // The non-breaking space keeps "your Pocket" together on phones.
+    lines: ["Get your receipt into your\u00a0Pocket", "with a single tap."],
   },
-  lead: <>Rasheed now features <TapCeipt /> technology to enhance your expense logging experience. Just tap your phone on a <TapCeipt /> device at checkout and the receipt goes directly into the right Pocket, categorized and organized. Built for individuals and stores.</>,
+  lead: <>Now Rasheed features <TapCeipt /> technology to enhance your expense logging experience. Just tap your phone on a <TapCeipt /> device at checkout and the receipt goes directly into the proper Pocket, categorized and organized. Built for individuals and stores.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
     { label: "For individuals", href: "/app", variant: "primary", icon: "arrowRight" },
