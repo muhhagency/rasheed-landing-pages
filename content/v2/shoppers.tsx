@@ -5,7 +5,7 @@ import type { FlipKind } from "./receiptFlip";
 
 // Shoppers (`/app`) content. Copy is verbatim from the approved canvas (Shoppers board).
 
-export const SHOPPERS_TITLE = "Rasheed for shoppers";
+export const SHOPPERS_TITLE = "Rasheed for individuals";
 
 // Plain-text version of the hero lead, for metadata.
 export const SHOPPERS_DESCRIPTION =
