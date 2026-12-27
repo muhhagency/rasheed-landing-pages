@@ -20,7 +20,9 @@ const MAP = {
   staff: "identification-badge", message: "chat-text", plug: "plug", rocket: "rocket-launch",
   cube: "cube", lock: "lock", chevronLeft: "caret-left", chevronRight: "caret-right",
   sync: "arrows-clockwise", database: "database", tap: "hand-tap", wallet: "wallet",
-  wifiSlash: "wifi-slash",
+  wifiSlash: "wifi-slash", bolt: "lightning", printer: "printer", clock: "clock",
+  warning: "warning", trendUp: "trend-up", calculator: "calculator", gear: "gear",
+  cart: "shopping-cart", firstAid: "first-aid", hanger: "coat-hanger", device: "device-mobile",
 };
 
 const root = new URL("../node_modules/@phosphor-icons/core/assets/", import.meta.url);
