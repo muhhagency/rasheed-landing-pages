@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Icon } from "@/components/v2/ui/Icon";
 import type { RT_PORTAL } from "@/content/v2/retailers";
 
@@ -44,7 +45,7 @@ export function PortalMock({ mock }: { mock: typeof RT_PORTAL.mock }) {
               <div className="rt-portal__chart">
                 {m.bars.map((b) => (
                   <div key={b.day} className="rt-portal__col">
-                    <div className={`rt-portal__bar-v${b.top ? " rt-portal__bar-v--top" : ""}`} style={{ blockSize: `${b.h}px` }} />
+                    <div className={`rt-portal__bar-v${b.top ? " rt-portal__bar-v--top" : ""}`} style={{ blockSize: `${b.h}px`, "--h": b.h } as CSSProperties} />
                     <span>{b.day}</span>
                   </div>
                 ))}
