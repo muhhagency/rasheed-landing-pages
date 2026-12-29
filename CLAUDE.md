@@ -17,7 +17,7 @@ The current design is **Redesign 2026**: dark "stage" surfaces, ported from the 
 |---|---|---|
 | `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STRIP` picks stats, one line per audience, or nothing above the footer; `/preview/hub-no-stats` and `/preview/hub-audiences` are review-only copies, noindexed and kept out of the sitemap), routes to the three audiences | For individuals, For retailers, For corporates |
 | `/app` | Individuals (the code still says `shoppers`: `content/v2/shoppers.tsx`, `components/v2/shoppers/`) | Get the app |
-| `/for-retailers` | Retailers | Book a demo (header shows this only), Get a quote, WhatsApp, call |
+| `/for-retailers` | Retailers (a new version is in review at `/preview/for-retailers`, noindexed: `content/v2/retailersNew.tsx`) | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/for-corporates` | Corporates | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/news` | News and events | Get the app |
 
