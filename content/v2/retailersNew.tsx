@@ -1,5 +1,4 @@
-// New Retailers page, in review at /preview/for-retailers next to the current
-// one. Layout and copy follow the client's design (31 Dec 2026), with its
+// Retailers page (/for-retailers). Layout and copy follow the client's design (31 Dec 2026), with its
 // garbled lines and em dashes cleaned up. The FAQ reuses
 // content/v2/retailers.tsx.
 import type { ReactNode } from "react";

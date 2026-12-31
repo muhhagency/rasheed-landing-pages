@@ -1,56 +1,37 @@
 import type { Metadata } from "next";
-import { RtHero } from "@/components/v2/retailers/RtHero";
-import { RtPaperless } from "@/components/v2/retailers/RtPaperless";
-import { RtTill } from "@/components/v2/retailers/RtTill";
-import { RtAd } from "@/components/v2/retailers/RtAd";
-import { RtRewards } from "@/components/v2/retailers/RtRewards";
-import { RtPoints } from "@/components/v2/retailers/RtPoints";
-import { RtPortal } from "@/components/v2/retailers/RtPortal";
-import { RtSteps } from "@/components/v2/retailers/RtSteps";
-import { RtProof } from "@/components/v2/retailers/RtProof";
+import { RtHeroValue } from "@/components/v2/retailers/RtHeroValue";
+import { RtPaperVs } from "@/components/v2/retailers/RtPaperVs";
+import { RtTap } from "@/components/v2/retailers/RtTap";
+import { RtPricing } from "@/components/v2/retailers/RtPricing";
+import { RtCompare } from "@/components/v2/retailers/RtCompare";
+import { RtEngage } from "@/components/v2/retailers/RtEngage";
+import { RtPerks } from "@/components/v2/retailers/RtPerks";
 import { RtFaq } from "@/components/v2/retailers/RtFaq";
 import { RtCta } from "@/components/v2/retailers/RtCta";
-import {
-  RT_META,
-  RT_HERO,
-  RT_PAPERLESS,
-  RT_TILL,
-  RT_AD,
-  RT_REWARDS,
-  RT_POINTS,
-  RT_PORTAL,
-  RT_STEPS,
-  RT_PROOF,
-  RT_FAQ,
-  RT_CTA,
-} from "@/content/v2/retailers";
+import { RT_META } from "@/content/v2/retailers";
+import { RN_CLOSE, RN_COMPARE, RN_ENGAGE, RN_FAQ, RN_HERO, RN_PAPERLESS, RN_PRICING, RN_REWARDS, RN_TAP } from "@/content/v2/retailersNew";
 
 export const metadata: Metadata = {
   title: RT_META.title,
   description: RT_META.description,
   alternates: { canonical: "/for-retailers" },
-  openGraph: {
-    title: RT_META.title,
-    description: RT_META.description,
-    url: "/for-retailers",
-  },
+  openGraph: { title: RT_META.title, description: RT_META.description, url: "/for-retailers" },
 };
 
-// Retailers page (Redesign 2026), sections in canvas order.
+// Retailers page, following the client's design (31 Dec 2026). The page it
+// replaced is archived in app/_retailers.
 export default function RetailersPage() {
   return (
-    <>
-      <RtHero content={RT_HERO} />
-      <RtPaperless content={RT_PAPERLESS} />
-      <RtTill content={RT_TILL} />
-      <RtAd content={RT_AD} />
-      <RtRewards content={RT_REWARDS} />
-      <RtPoints content={RT_POINTS} />
-      <RtPortal content={RT_PORTAL} />
-      <RtSteps content={RT_STEPS} />
-      <RtProof content={RT_PROOF} />
-      <RtFaq content={RT_FAQ} />
-      <RtCta content={RT_CTA} />
-    </>
+    <div className="rt-new">
+      <RtHeroValue content={RN_HERO} />
+      <RtPaperVs content={RN_PAPERLESS} />
+      <RtTap content={RN_TAP} />
+      <RtPricing content={RN_PRICING} />
+      <RtCompare content={RN_COMPARE} />
+      <RtEngage content={RN_ENGAGE} />
+      <RtPerks content={RN_REWARDS} />
+      <RtFaq content={RN_FAQ} />
+      <RtCta content={RN_CLOSE} />
+    </div>
   );
 }
