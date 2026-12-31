@@ -1,7 +1,7 @@
-import type { RN_SWAP } from "@/content/v2/retailersNew";
+import type { RN_PAPERLESS } from "@/content/v2/retailersNew";
 
 // A fading thermal receipt (decorative: the list beside it says it in words).
-export function RtPaperSlip({ paper: p }: { paper: typeof RN_SWAP.paper }) {
+export function RtPaperSlip({ paper: p }: { paper: typeof RN_PAPERLESS.paper.slip }) {
   const row = ([a, b]: string[]) => <span key={a} className="rt-slip__row"><span>{a}</span><span>{b}</span></span>;
   return (
     <div className="rt-slip" aria-hidden="true">

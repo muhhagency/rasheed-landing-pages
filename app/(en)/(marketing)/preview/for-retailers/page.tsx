@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { RtHeroValue } from "@/components/v2/retailers/RtHeroValue";
-import { RtSwap } from "@/components/v2/retailers/RtSwap";
-import { RtHow } from "@/components/v2/retailers/RtHow";
+import { RtPaperVs } from "@/components/v2/retailers/RtPaperVs";
+import { RtTap } from "@/components/v2/retailers/RtTap";
+import { RtPricing } from "@/components/v2/retailers/RtPricing";
 import { RtCompare } from "@/components/v2/retailers/RtCompare";
-import { RtGrow } from "@/components/v2/retailers/RtGrow";
-import { RtPortal } from "@/components/v2/retailers/RtPortal";
-import { RtBand } from "@/components/v2/retailers/RtBand";
-import { RtRoles } from "@/components/v2/retailers/RtRoles";
-import { RtProof } from "@/components/v2/retailers/RtProof";
+import { RtEngage } from "@/components/v2/retailers/RtEngage";
+import { RtPerks } from "@/components/v2/retailers/RtPerks";
 import { RtFaq } from "@/components/v2/retailers/RtFaq";
-import { RtClose } from "@/components/v2/retailers/RtClose";
+import { RtCta } from "@/components/v2/retailers/RtCta";
 import { RT_META } from "@/content/v2/retailers";
-import { RN_BAND, RN_CLOSE, RN_COMPARE, RN_FAQ, RN_GROW, RN_HERO, RN_HOW, RN_PORTAL, RN_PROOF, RN_ROLES, RN_SWAP } from "@/content/v2/retailersNew";
+import { RN_CLOSE, RN_COMPARE, RN_ENGAGE, RN_FAQ, RN_HERO, RN_PAPERLESS, RN_PRICING, RN_REWARDS, RN_TAP } from "@/content/v2/retailersNew";
 
 // Review-only: the new Retailers page, to compare with /for-retailers. Not
 // linked, not in the sitemap, kept out of search. Once the owner decides,
@@ -25,16 +23,14 @@ export default function RetailersNewPreview() {
   return (
     <div className="rt-new">
       <RtHeroValue content={RN_HERO} />
-      <RtSwap content={RN_SWAP} />
-      <RtHow content={RN_HOW} />
+      <RtPaperVs content={RN_PAPERLESS} />
+      <RtTap content={RN_TAP} />
+      <RtPricing content={RN_PRICING} />
       <RtCompare content={RN_COMPARE} />
-      <RtGrow content={RN_GROW} />
-      <RtPortal content={RN_PORTAL} />
-      <RtBand content={RN_BAND} />
-      <RtRoles content={RN_ROLES} />
-      <RtProof content={RN_PROOF} />
+      <RtEngage content={RN_ENGAGE} />
+      <RtPerks content={RN_REWARDS} />
       <RtFaq content={RN_FAQ} />
-      <RtClose content={RN_CLOSE} />
+      <RtCta content={RN_CLOSE} />
     </div>
   );
 }

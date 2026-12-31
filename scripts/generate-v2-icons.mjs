@@ -23,6 +23,8 @@ const MAP = {
   wifiSlash: "wifi-slash", bolt: "lightning", printer: "printer", clock: "clock",
   warning: "warning", trendUp: "trend-up", calculator: "calculator", gear: "gear",
   cart: "shopping-cart", firstAid: "first-aid", hanger: "coat-hanger", device: "device-mobile",
+  whatsapp: "whatsapp-logo", starSolid: ["star", "fill"],
+  checkCircle: ["check-circle", "fill"], closeCircle: ["x-circle", "fill"],
 };
 
 const root = new URL("../node_modules/@phosphor-icons/core/assets/", import.meta.url);
