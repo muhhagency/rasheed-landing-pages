@@ -354,7 +354,7 @@
 .sh-faq__more a { color: var(--text-action); }
 .sh-faq__more a:hover { color: var(--text-action-hover); }
 .sh-faq__list { margin-block-start: 40px; }
-.sh-faq .v2-faq details { padding-block: 24px; }
+.sh-faq .v2-faq { --faq-pad: 24px; }
 @media (max-width: 900px) {
   .sh-faq { padding-block: 64px; }
   .sh-faq__grid { grid-template-columns: 1fr; gap: var(--spacing-xl); }
