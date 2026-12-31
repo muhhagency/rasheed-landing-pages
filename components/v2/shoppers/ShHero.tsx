@@ -1,0 +1,50 @@
+import type { SH_HERO } from "@/content/v2/shoppers";
+import { Button } from "@/components/v2/ui/Button";
+import { Icon } from "@/components/v2/ui/Icon";
+import type { CelebrationLocale } from "./CelebrationScene";
+
+// Hero: headline on the left, a 640x760 phone composition on the right
+// (scaled as one piece to fit narrower screens): Statistics, a receipt's
+// Home, and a TapCeipt receipt's front (a still screen, no flip).
+export function ShHero({ content: c }: { content: typeof SH_HERO; locale?: CelebrationLocale }) {
+  return (
+    <section className="sh-hero" aria-labelledby="sh-hero-title">
+      <div className="v2-container sh-hero__inner">
+        <div className="sh-hero__text">
+          <h1 id="sh-hero-title" className="v2-h1 sh-hero__title">{c.headline}</h1>
+          <p className="sh-hero__lead">{c.lead}</p>
+          <div className="v2-btn-row v2-btn-row--stack sh-hero__ctas">
+            {c.ctas.map((b) => (
+              <Button key={b.label} href={b.href} variant={b.variant} iconEnd={b.icon}>{b.label}</Button>
+            ))}
+          </div>
+          <p className="sh-hero__note">{c.note}</p>
+        </div>
+      </div>
+      <div className="sh-art sh-hero__art" role="img" aria-label={c.art.label}>
+        <div className="sh-art__stage">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sh-shot sh-hero__ph1" src={c.art.stats} width={616} height={1256} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sh-shot sh-hero__ph2" src={c.art.home} width={616} height={1256} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sh-shot sh-hero__ph3" src={c.art.front} width={616} height={1256} alt="" />
+          <div className="sh-card v2-float sh-hero__earned">
+            <span className="sh-hero__earned-icon"><Icon name="leaf" /></span>
+            <span>
+              <span className="sh-card__sub">{c.earned.kicker}</span>
+              <span className="sh-hero__earned-value">{c.earned.value}</span>
+            </span>
+          </div>
+          <div className="sh-card v2-float sh-hero__saved">
+            <span className="sh-tick"><Icon name="check" /></span>
+            <span>
+              <span className="sh-card__title">{c.saved.title}</span>
+              <span className="sh-card__sub">{c.saved.sub}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

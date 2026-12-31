@@ -10,9 +10,13 @@
 /* Layout shell styles (header, footer, skip link). */
 @import "../components/layout/layout.css";
 
-/* V2 marketing styles (token-driven, after the v1 layers so it wins). */
-@import "./styles/site-v2.css";
-@import "./styles/site-b.css";
+/* Redesign 2026: stage styles, primitives and shell. */
+@import "../components/v2/v2.css";
+@import "../components/v2/layout/layout.css";
+@import "../components/v2/hub/hub.css";
+@import "../components/v2/shoppers/shoppers.css";
+@import "../components/v2/retailers/retailers.css";
+@import "../components/v2/news/news.css";
 
 /* ============================================================
    TAILWIND @theme — map utilities onto role tokens.
