@@ -7,11 +7,11 @@ import { TapCeipt } from "@/components/ui/TapCeipt";
 
 export type HubCta = { label: string; href: string; variant: "primary" | "ghost"; icon: IconName };
 
-export const HUB_TITLE = "Rasheed: Get your receipt into your Pocket with a single tap";
+export const HUB_TITLE = "Rasheed: Hand over receipts without the thermal roll";
 
 // Plain-text version of the hero lead, for metadata.
 export const HUB_DESCRIPTION =
-  "Now Rasheed features TapCeipt technology to enhance your expense logging experience. Just tap your phone on a TapCeipt device at checkout and the receipt goes directly into the proper Pocket, categorized and organized. Built for individuals and stores.";
+  "TapCeipt delivers instant, itemized digital receipts with a single tap, bringing a modern, healthier shopping experience that cuts paper waste and checkout friction.";
 
 export const HUB = {
   logoAlt: "Rasheed",
@@ -22,15 +22,13 @@ export const HUB = {
   // Panel layout only: chip over the video panel. Draft copy (owner to approve);
   // the words are the ones printed on the TapCeipt device.
   panelChip: "Tap for receipt",
-  badge: "The paperless receipt",
-  // Headline and lead: Website Comments V 1.0 (Dec 2026), client wording with
-  // spelling and grammar fixed.
+  badge: "Zero-paper checkout",
+  // Eyebrow, headline and lead: client's Router Page note (31 Dec 2026).
   headline: {
-    label: "Get your receipt into your Pocket with a single tap.",
-    // The non-breaking space keeps "your Pocket" together on phones.
-    lines: ["Get your receipt into your\u00a0Pocket", "with a single tap."],
+    label: "Hand over receipts without the thermal roll.",
+    lines: ["Hand over receipts", "without the thermal roll."],
   },
-  lead: <>Now Rasheed features <TapCeipt /> technology to enhance your expense logging experience. Just tap your phone on a <TapCeipt /> device at checkout and the receipt goes directly into the proper Pocket, categorized and organized. Built for individuals and stores.</>,
+  lead: <><TapCeipt /> delivers instant, itemized digital receipts with a single tap, bringing a modern, healthier shopping experience that cuts paper waste and checkout friction.</>,
   ctaLabel: "Choose your Rasheed",
   ctas: [
     { label: "For individuals", href: "/app", variant: "primary", icon: "arrowRight" },

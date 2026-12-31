@@ -94,7 +94,7 @@ These are product names. Never substitute, pluralize creatively, or paraphrase.
 
 ### Hard content rules
 
-- **Never mention any country, city, nationality or national programme.** Rasheed launches in more than one market.
+- **Never mention any country, city, nationality or national programme.** Rasheed launches in more than one market. One exception, approved by the owner: the ZATCA and Ministry of Commerce compliance lines on the new Retailers page.
 - **No currency names or symbols** (no SAR, no riyal sign). Amounts are plain numbers.
 - **No real brands or trademarks** in copy or imagery. The placeholder store name is "Rasheed Store". Never mention Amazon; use "gifts," "rewards," or "partner deals."
 - **Never use em dashes** in copy.
