@@ -410,12 +410,12 @@
 .co-faq__contact a { color: var(--text-action); }
 .co-faq__contact a:hover { color: var(--text-action-hover); }
 .co-faq__list { margin-block-start: 40px; }
-.co-faq__list .v2-faq details { padding-block: var(--spacing-lg); }
+.co-faq__list .v2-faq { --faq-pad: var(--spacing-lg); }
 @media (max-width: 900px) {
   .co-faq-sec { padding-block: 64px 48px; }
   .co-faq { grid-template-columns: 1fr; gap: 0; }
   .co-faq__list .v2-faq summary { font-size: 18px; }
-  .co-faq__list .v2-faq details { padding-block: 20px; }
+  .co-faq__list .v2-faq { --faq-pad: 20px; }
 }
 
 /* ---------- final cta ---------- */
