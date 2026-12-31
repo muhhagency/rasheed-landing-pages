@@ -509,7 +509,8 @@
 .rt-hero__h1:lang(ar) .v2-flip__line { line-height: 1.12; }
 
 /* ============================================================
-   NEW RETAILERS PAGE (/preview/for-retailers, in review)
+   LIVE RETAILERS PAGE (/for-retailers). The sections above that it does
+   not reuse belong to the archived page (app/_retailers).
    Reuses the hero, FAQ and closing styles above.
    ============================================================ */
 .rt-new .v2-section { padding-block: 56px; }

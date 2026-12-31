@@ -17,7 +17,7 @@ The current design is **Redesign 2026**: dark "stage" surfaces, ported from the 
 |---|---|---|
 | `/` | Hub: full-screen background video under a v2 purple overlay (`HUB_LAYOUT` in the page switches to the rounded video panel, `HUB_STRIP` picks stats, one line per audience, or nothing above the footer; `/preview/hub-no-stats` and `/preview/hub-audiences` are review-only copies, noindexed and kept out of the sitemap), routes to the two audiences | For individuals, For retailers |
 | `/app` | Individuals (the code still says `shoppers`: `content/v2/shoppers.tsx`, `components/v2/shoppers/`) | Get the app |
-| `/for-retailers` | Retailers (a new version is in review at `/preview/for-retailers`, noindexed: `content/v2/retailersNew.tsx`) | Book a demo (header shows this only), Get a quote, WhatsApp, call |
+| `/for-retailers` | Retailers (`content/v2/retailersNew.tsx`; the page it replaced is archived in `app/_retailers`, because the Arabic page still uses its sections) | Book a demo (header shows this only), Get a quote, WhatsApp, call |
 | `/for-corporates` (archived, not built) | Corporates: kept in `app/_corporates` (a private, unrouted folder). The note in its `page.tsx` says how to bring it back | - |
 | `/news` | News and events | Get the app |
 
@@ -94,7 +94,7 @@ These are product names. Never substitute, pluralize creatively, or paraphrase.
 
 ### Hard content rules
 
-- **Never mention any country, city, nationality or national programme.** Rasheed launches in more than one market. One exception, approved by the owner: the ZATCA and Ministry of Commerce compliance lines on the new Retailers page.
+- **Never mention any country, city, nationality or national programme.** Rasheed launches in more than one market. One exception, approved by the owner: the ZATCA and Ministry of Commerce compliance lines on the Retailers page.
 - **No currency names or symbols** (no SAR, no riyal sign). Amounts are plain numbers.
 - **No real brands or trademarks** in copy or imagery. The placeholder store name is "Rasheed Store". Never mention Amazon; use "gifts," "rewards," or "partner deals."
 - **Never use em dashes** in copy.

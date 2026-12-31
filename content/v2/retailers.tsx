@@ -1,4 +1,5 @@
-// Retailers page (/for-retailers) copy, ported verbatim from the approved
+// Archived Retailers page (app/_retailers) copy. RT_META, RT_HERO, RT_FAQ and
+// RT_CTA are also used by the live page (retailersNew.tsx). Copy ported verbatim from the approved
 // Redesign 2026 canvas. Bracketed values are placeholders awaiting real data.
 import type { ReactNode } from "react";
 import { TapCeipt } from "@/components/ui/TapCeipt";
