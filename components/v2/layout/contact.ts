@@ -30,7 +30,8 @@ export const PAGE_PATH: Record<PageKey, string> = {
   news: "/news",
 };
 
-export const NAV_KEYS = ["app", "retailers", "corporates", "news"] as const;
+// Corporates is archived (app/_corporates), so it is not listed.
+export const NAV_KEYS = ["app", "retailers", "news"] as const;
 
 // Header button per page: B2B pages book a demo, the rest get the app.
 export const HEADER_CTA_KIND: Record<Exclude<PageKey, "hub">, "app" | "demo"> = {

@@ -1,13 +1,13 @@
 import { Icon } from "@/components/v2/ui/Icon";
 import { Section } from "@/components/v2/ui/Section";
 import type { RN_COMPARE } from "@/content/v2/retailersNew";
+import { RtHead } from "./RtHead";
 
 // TapCeipt against WhatsApp, SMS and email receipts.
 export function RtCompare({ content: c }: { content: typeof RN_COMPARE }) {
   return (
     <Section tone="deep" labelledBy="rt-compare" className="rt-compare">
-      <h2 id="rt-compare" className="v2-h2 rt-center">{c.h2}</h2>
-      <p className="rt-sub">{c.intro}</p>
+      <RtHead id="rt-compare" title={c.h2} intro={c.intro} />
       <div className="rt-compare__panel">
         <table className="rt-table">
           <caption className="rt-table__caption">{c.caption}</caption>
@@ -16,10 +16,10 @@ export function RtCompare({ content: c }: { content: typeof RN_COMPARE }) {
           </thead>
           <tbody>
             {c.rows.map((r) => (
-              <tr key={r.need}>
-                <th scope="row">{r.need}</th>
+              <tr key={r}>
+                <th scope="row">{r}</th>
                 <td className="rt-table__us"><span className="rt-table__mark rt-table__mark--yes"><Icon name="checkCircle" />{c.yes}</span></td>
-                <td><span className="rt-table__mark rt-table__mark--no"><Icon name="closeCircle" />{r.other ?? c.no}</span></td>
+                <td><span className="rt-table__mark rt-table__mark--no"><Icon name="closeCircle" />{c.no}</span></td>
               </tr>
             ))}
           </tbody>

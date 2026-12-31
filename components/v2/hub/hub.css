@@ -21,8 +21,12 @@
 .hub-media__video {
   position: absolute; inset-block-start: 0; inset-inline-start: 0;
   inline-size: 100%; block-size: 100%;
-  object-fit: cover; object-position: 0% 50%;
+  object-fit: cover; object-position: 15% 50%;
   display: block;
+}
+/* Wide screens lose a little off the sides: keep the device, on the right, whole. */
+@media (min-width: 901px) and (min-aspect-ratio: 3/2) {
+  .hub-media__img, .hub-media__video { object-position: 100% 50%; }
 }
 .hub-media__scrim {
   position: absolute; inset: 0;
@@ -31,8 +35,8 @@
        stats and footer (block end), fading out over the video */
     linear-gradient(90deg,
       color-mix(in srgb, var(--stage-deep) 96%, transparent) 0%,
-      color-mix(in srgb, var(--stage-deep) 84%, transparent) 36%,
-      color-mix(in srgb, var(--stage-deep) 0%, transparent) 70%),
+      color-mix(in srgb, var(--stage-deep) 80%, transparent) 34%,
+      color-mix(in srgb, var(--stage-deep) 0%, transparent) 58%),
     linear-gradient(0deg,
       color-mix(in srgb, var(--stage-deep) 97%, transparent) 0%,
       color-mix(in srgb, var(--stage-deep) 80%, transparent) 24%,
@@ -116,7 +120,7 @@
 
 /* ---------- Audiences (review preview) ---------- */
 /* One line per audience in the stats row's place, same thin dividers. */
-.hub-aud__list { list-style: none; margin: 0; padding: 0 0 var(--spacing-lg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub-aud__list { list-style: none; margin: 0; padding: 0 0 var(--spacing-lg); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hub-aud__list > li { padding-inline: var(--spacing-xl); border-inline-start: 1px solid var(--stage-line); }
 .hub-aud__list > li:first-child { padding-inline-start: 0; border-inline-start: 0; }
 .hub-aud__item {
@@ -157,9 +161,7 @@
 
   .hub-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block-start: var(--spacing-2xs); }
   .hub-ctas .v2-btn { inline-size: 100%; }
-  .hub-ctas .v2-btn--primary { grid-column: 1 / -1; }
-  .hub-ctas .v2-btn--ghost { padding-inline: var(--spacing-sm); }
-  .hub-ctas .v2-btn--ghost svg { display: none; }
+  .hub-ctas .v2-btn { padding-inline: var(--spacing-xs); white-space: nowrap; }
 
 
   .hub-stats .v2-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--spacing-md); padding-block: 18px 0; }
@@ -223,7 +225,7 @@
   .hub--fullscreen .hub-main { flex-grow: 0; gap: 10px; inline-size: 52%; min-block-size: calc(100svh - 84px); justify-content: center; padding-block: 0; }
   .hub--fullscreen .hub-h1.v2-h1 { font-size: 26px; line-height: 1.15; }
   .hub--fullscreen .hub-lead { font-size: 14px; line-height: 1.45; }
-  .hub--fullscreen .hub-ctas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-xs); margin: 0; }
+  .hub--fullscreen .hub-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xs); margin: 0; }
   .hub--fullscreen .hub-ctas .v2-btn { grid-column: auto; inline-size: 100%; padding-inline: var(--spacing-2xs); font-size: 14px; white-space: nowrap; }
   .hub--fullscreen .hub-ctas .v2-btn svg { display: none; }
 }

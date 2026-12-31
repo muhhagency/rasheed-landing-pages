@@ -1,16 +1,23 @@
 // New Retailers page, in review at /preview/for-retailers next to the current
 // one. Layout and copy follow the client's design (31 Dec 2026), with its
-// garbled lines and em dashes cleaned up. The dashboard and FAQ reuse
+// garbled lines and em dashes cleaned up. The FAQ reuses
 // content/v2/retailers.tsx.
 import type { ReactNode } from "react";
 import { TapCeipt } from "@/components/ui/TapCeipt";
 import { CONTACT } from "@/components/v2/layout/contact";
-import { RT_CTA, RT_FAQ, RT_HERO, RT_PORTAL, type RtLink } from "./retailers";
+import { RT_CTA, RT_FAQ, RT_HERO, type RtLink } from "./retailers";
 
 const CTAS: RtLink[] = [
   { label: "Book a store demo", href: CONTACT.demoHref, iconEnd: "arrowRight" },
   { label: "Chat on WhatsApp", href: CONTACT.whatsappHref, icon: "whatsapp", external: true },
 ];
+
+// Rendered from the TapCeipt 3D model (transparent background).
+const DEVICE = {
+  front: { src: "/v2/device-front.webp", width: 800, height: 900 },
+  angle: { src: "/v2/device-angle.webp", width: 800, height: 1000 },
+  face: { src: "/v2/device-face.webp", width: 793, height: 1000 },
+};
 
 export const RN_HERO = {
   badge: "For retailers",
@@ -25,13 +32,15 @@ export const RN_HERO = {
   // Naming the authorities was approved by the owner for this page (31 Dec 2026).
   compliance: "ZATCA & Ministry of Commerce compliant (Simplified Tax Invoice ready)",
   image: {
-    src: "/v2/tap-card-photo-1580.webp",
-    srcSet: "/v2/tap-card-photo-1580.webp 1580w, /v2/tap-card-photo-3160.webp 3160w",
-    alt: "A hand holding a phone with a Rasheed Store receipt up to the TapCeipt device on a counter",
-    width: 1580,
-    height: 1060,
+    // Desktop: the photo with its background extended up and to the left. Small screens: the photo itself.
+    src: "/v2/retailers-hero-wide-2126.webp",
+    srcSet: "/v2/retailers-hero-wide-2126.webp 2126w, /v2/retailers-hero-wide-3600.webp 3600w",
+    smallSrcSet: "/v2/retailers-hero-1376.webp 1376w, /v2/retailers-hero-2752.webp 2752w",
+    alt: "A hand holding a phone with a Rasheed Store receipt next to the TapCeipt device on a bright store counter",
+    width: 2126,
+    height: 1048,
   },
-  trust: { title: "Trusted by innovative stores:", note: RT_HERO.partners.note, logos: ["BRIGHTMART", "kova.", "Palmway", "NORTHWIND", "lumen"] },
+  trust: { title: "Trusted by innovative stores:", note: RT_HERO.partners.note, label: RT_HERO.partners.label, logos: ["BRIGHTMART", "kova.", "Palmway", "NORTHWIND", "lumen"] },
 };
 
 export const RN_PAPERLESS = {
@@ -49,16 +58,16 @@ export const RN_PAPERLESS = {
   digital: {
     title: <><TapCeipt /> digital receipts</>,
     items: ["Zero roll, ink, or printer costs", "Faster offline NFC tap on any POS", "No BPA/BPS handling for staff", "Built-in chat, ads, points and gifts"],
-    device: { src: "/v2/tapceipt-front.webp", width: 642, height: 728 },
-    phone: "/v2/front-barcode.webp",
+    device: DEVICE.angle,
   },
 };
 
 export const RN_TAP = {
   h2: "One tap. That is all.",
-  pos: { title: "Your POS", lines: [["Chocolate Bar", "3.27"], ["Pita Bread x2", "2.74"]], totalLabel: "Total", total: "38.78", pay: "Pay" },
-  photo: { src: "/v2/till-tap-close.webp", alt: "A phone held next to the TapCeipt device", width: 704, height: 570 },
-  phone: { src: "/v2/front-barcode.webp", alt: "An itemized Rasheed Store receipt in the Rasheed app" },
+  alt: "A store counter: a sale on the POS, the TapCeipt device, and the itemized receipt on the customer's phone",
+  pos: { title: "Your POS", lines: [["Chocolate Bar", "3.27"], ["Pita Bread x2", "2.74"], ["19 more items", "27.71"], ["VAT", "5.06"]], totalLabel: "Total", total: "38.78", pay: "Pay" },
+  device: DEVICE.front,
+  phone: "/v2/ph-scr-flip-receipt.webp",
   steps: [
     { title: "Ring up the sale", body: "Cashier rings up items on the POS as usual. No staff training." },
     { title: "Customer taps", body: <>Shopper holds their phone over the <TapCeipt /> device at the counter.</> },
@@ -68,7 +77,7 @@ export const RN_TAP = {
 };
 
 export const RN_PRICING = {
-  h2: "Predictable pricing. Flat fixed monthly subscription.",
+  h2: ["Predictable pricing.", "Flat fixed monthly subscription."],
   body: "No per-receipt fees. No SMS or WhatsApp message tolls. One flat subscription fee covers unlimited receipts, unlimited taps, and full hardware support, no matter how many customers you serve.",
   points: ["Unlimited receipts", "Zero per-message fees", "Fixed monthly cost", "ZATCA-compatible & Ministry of Commerce compliant"],
 };
@@ -81,12 +90,12 @@ export const RN_COMPARE = {
   yes: "Yes",
   no: "No",
   rows: [
-    { need: "Fixed flat subscription (zero per-receipt fees)", other: "Variable per-send costs" },
-    { need: "No phone or email collected" },
-    { need: "Works offline without internet" },
-    { need: "Works with any POS with no modification" },
-    { need: "One-tap checkout without typing" },
-  ] as { need: string; other?: string }[],
+    "Fixed flat subscription (zero per-receipt fees)",
+    "No phone or email collected",
+    "Works offline without internet",
+    "Works with any POS with no modification",
+    "One-tap checkout without typing",
+  ],
 };
 
 export const RN_ENGAGE = {
@@ -95,10 +104,15 @@ export const RN_ENGAGE = {
     kicker: "Two-way receipt feedback and chat",
     title: "Talk back through the receipt.",
     body: "Customers can rate their purchase and chat directly with your store right from the receipt. Resolve complaints privately and build loyalty, with no personal numbers exchanged.",
-    alt: "A phone showing a five-star rating for Rasheed Store and a short chat between the customer and the store",
+    alt: "A phone showing a four-star rating for Rasheed Store and a short chat between the customer and the store",
     note: "Sample conversation",
+    clock: "9:41",
     store: "Rasheed Store",
+    branch: "Downtown branch",
+    receipt: { items: "22 items", total: "38.78" },
     rate: "Rate your visit",
+    stars: 4,
+    placeholder: "Write a message",
     messages: [
       { from: "customer", text: "One item was missing from my bag." },
       { from: "store", text: "Sorry about that! We kept it for you at the counter." },
@@ -110,19 +124,29 @@ export const RN_ENGAGE = {
     title: "Turn the receipt into an ad channel.",
     body: "Showcase seasonal promos, next-visit discounts, and rewards right on the digital receipt.",
     tag: "Your ad here",
-    phone: { src: "/v2/front-barcode.webp", alt: "A receipt in Rasheed with an ad at the bottom" },
+    alt: "The end of a Rasheed Store receipt with a sample ad: Weekend bakery deal, 20% off",
+    slip: { store: "Rasheed Store", totalLabel: "Total", total: "38.78" },
+    offer: { value: "20% off", title: "Weekend bakery deal", sub: "Redeem inside Rasheed", flag: "Ad" },
   },
 };
 
 export const RN_REWARDS = {
   h2: "Points or gifts on every receipt.",
   intro: "Customers earn reward points or instant gifts automatically on every tap and return to your store.",
-  base: { value: "+10", unit: "pts", title: "Base tap reward", body: "Earned automatically with every receipt" },
-  gift: { title: "Instant gift drop", body: "Free drink or perk unlocked" },
-  tier: { title: "Bonus tier · 100 pts goal", body: "Unlocks: 10% off next visit", progress: "75/100 pts", percent: 75 },
+  // The slips use the live app's own wording. Sample numbers: the balance adds up on each one.
+  base: {
+    title: "Base tap reward",
+    body: "Earned automatically with every receipt",
+    slip: { hello: "Congratulations!", earned: "You earned", value: "+10", unit: "Green Points", balance: { label: "Your balance", from: "1,860", to: "1,870 pts" } },
+  },
+  special: {
+    title: "Special receipt (multiplier)",
+    body: "10 base × 5 multiplier",
+    times: "×5",
+    slip: { hello: "Special receipt", earned: "You earned", value: "+50", unit: "Green Points", balance: { label: "Your balance", from: "1,870", to: "1,920 pts" } },
+  },
+  gift: { title: "Instant gift drop", body: "Free drink or perk unlocked", hello: "Congratulations!" },
 };
-
-export const RN_PORTAL = { ...RT_PORTAL, badge: "Retailer dashboard", h2: "See every branch without leaving your desk." };
 
 export const RN_FAQ = {
   ...RT_FAQ,
@@ -152,4 +176,5 @@ export const RN_CLOSE = {
   h2: <>See <TapCeipt /> at your counter.</>,
   lead: "Book an in-store demo or chat with our team on WhatsApp today.",
   ctas: CTAS,
+  image: DEVICE.face,
 };

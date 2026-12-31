@@ -278,6 +278,8 @@
 .sh-gifts__balance-value { margin-block-start: 6px; font-size: 32px; font-weight: var(--font-weight-semibold); letter-spacing: -0.03em; color: var(--text-headings); }
 .sh-gifts__balance-value span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--stage-ink-72); }
 .sh-gifts__balance-note { margin-block-start: 4px; font-size: 12px; font-weight: var(--font-weight-semibold); color: var(--stage-accent); }
+.sh-gifts__coin { position: absolute; inset-inline-end: -22px; inset-block-start: -40px; inline-size: 68px; block-size: auto; filter: drop-shadow(0 12px 16px var(--stage-shadow)); }
+.sh-gifts__box { position: absolute; inset-inline-start: -8px; inset-block-end: 62px; inline-size: 186px; block-size: auto; filter: drop-shadow(0 22px 28px var(--stage-shadow)); }
 .sh-gifts__delivery { inset-inline-end: 0; inset-block-end: 70px; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 18px; }
 .sh-gifts__thumb { display: block; inline-size: 52px; block-size: 52px; border-radius: 12px; object-fit: cover; }
 .sh-gifts__delivery .sh-tick { margin-inline-start: 6px; }

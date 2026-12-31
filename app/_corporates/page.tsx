@@ -19,7 +19,14 @@ export const metadata: Metadata = {
   openGraph: { title: META.title, description: META.description, url: "/for-corporates" },
 };
 
-// Corporates page. The offer is app + portal only; the TapCeipt news and expo
+// ARCHIVED (owner, 31 Dec 2026): a private folder, so /for-corporates is not
+// built. To bring it back: move this folder to
+// app/(en)/(marketing)/for-corporates, add "corporates" to NAV_KEYS in
+// components/v2/layout/contact.ts, restore the corporates.css import in
+// app/globals.css, the sitemap entry, and the "For corporates" button and
+// audience line in content/v2/hub.tsx (see git history).
+//
+// The offer is app + portal only; the TapCeipt news and expo
 // cards in the news strip are owner-approved.
 export default function CorporatesPage() {
   return (
